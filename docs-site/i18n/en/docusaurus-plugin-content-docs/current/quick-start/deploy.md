@@ -6,14 +6,14 @@ sidebar_position: 1
 
 # Quick Deploy
 
-This page explains how to quickly install TGO using the one-click deployment script.
+This page explains how to quickly install XAI using the one-click deployment script.
 
 ## International (GitHub)
 
 Run the following command on your server:
 
 ```bash
-REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap.sh | bash
+REF=latest curl -fsSL https://raw.githubusercontent.com/zzxym/xai/main/bootstrap.sh | bash
 ```
 
 ## China Mainland (Gitee + Alibaba Cloud Mirror)
@@ -21,7 +21,7 @@ REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap
 For deployment within China, we recommend using the accelerated version:
 
 ```bash
-REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 ```
 
 ## Version Selection
@@ -33,7 +33,7 @@ The `REF` environment variable specifies the version to deploy:
 
 ## Port Configuration
 
-TGO uses the following default ports:
+XAI uses the following default ports:
 
 | Port | Purpose |
 |------|---------|
@@ -44,7 +44,7 @@ If ports are occupied, the installation script will automatically assign availab
 
 ## Access After Installation
 
-After installation, you can access TGO via:
+After installation, you can access XAI via:
 
 - **Local browser**: `http://localhost`
 - **Remote access**: `http://<server-ip>` or your configured domain

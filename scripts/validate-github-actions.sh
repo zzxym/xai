@@ -57,9 +57,9 @@ run_test "Push tags trigger configured" \
 run_test "v* tag pattern exists" \
   "grep -q \"- 'v\*'\" .github/workflows/build-and-push.yml"
 
-# Check tgo-*-v* tag pattern
-run_test "tgo-*-v* tag pattern exists" \
-  "grep -q \"- 'tgo-\*-v\*'\" .github/workflows/build-and-push.yml"
+# Check xai-*-v* tag pattern
+run_test "xai-*-v* tag pattern exists" \
+  "grep -q \"- 'xai-\*-v\*'\" .github/workflows/build-and-push.yml"
 
 # Check workflow_dispatch
 run_test "workflow_dispatch trigger configured" \
@@ -95,7 +95,7 @@ run_test "workflow_dispatch input handling" \
 
 # Check tag prefix detection
 run_test "Tag prefix detection logic" \
-  "grep -q 'tgo-\[a-z-\]' .github/workflows/build-and-push.yml"
+  "grep -q 'xai-\[a-z-\]' .github/workflows/build-and-push.yml"
 
 # Check auto-discovery
 run_test "Auto-discovery logic" \
@@ -153,7 +153,7 @@ if [ $TESTS_FAILED -eq 0 ]; then
   echo "2. Read the documentation: docs/GITHUB_ACTIONS_QUICK_REFERENCE.md"
   echo "3. Test the workflow:"
   echo "   - Use workflow_dispatch: GitHub → Actions → Run workflow"
-  echo "   - Use tag prefix: git tag tgo-api-v1.0.0 && git push origin tgo-api-v1.0.0"
+  echo "   - Use tag prefix: git tag xai-api-v1.0.0 && git push origin xai-api-v1.0.0"
   echo "   - Use generic tag: git tag v1.0.0 && git push origin v1.0.0"
   exit 0
 else

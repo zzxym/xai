@@ -46,8 +46,8 @@ NGINX_SSL_PORT=8443
 修改后重新启动服务：
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ### 内存不足
@@ -56,7 +56,7 @@ NGINX_SSL_PORT=8443
 
 **解决方案**：
 
-TGO 需要至少 4GB 内存。检查可用内存：
+XAI 需要至少 4GB 内存。检查可用内存：
 
 ```bash
 free -h
@@ -77,7 +77,7 @@ free -h
 使用国内加速版安装脚本：
 
 ```bash
-REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 ```
 
 如果已安装但镜像拉取慢，可以配置 Docker 镜像加速器：
@@ -101,7 +101,7 @@ sudo systemctl restart docker
 
 1. 检查服务状态：
    ```bash
-   ./tgo.sh doctor
+   ./xai.sh doctor
    ```
 
 2. 检查防火墙设置，确保端口开放：
@@ -133,13 +133,13 @@ sudo systemctl restart docker
 
 2. 检查所有服务状态：
    ```bash
-   ./tgo.sh doctor
+   ./xai.sh doctor
    ```
 
 3. 尝试重启所有服务：
    ```bash
-   ./tgo.sh down
-   ./tgo.sh up
+   ./xai.sh down
+   ./xai.sh up
    ```
 
 ### 数据库连接失败
@@ -160,8 +160,8 @@ sudo systemctl restart docker
 
 3. 如果数据库损坏，可能需要重新初始化（**注意：会丢失数据**）：
    ```bash
-   ./tgo.sh down --volumes
-   ./tgo.sh install
+   ./xai.sh down --volumes
+   ./xai.sh install
    ```
 
 ## 升级问题
@@ -175,13 +175,13 @@ sudo systemctl restart docker
 1. 查看升级日志，确认是否有错误
 2. 检查服务状态：
    ```bash
-   ./tgo.sh doctor
+   ./xai.sh doctor
    ```
 
 3. 如果问题持续，尝试重新安装：
    ```bash
-   ./tgo.sh down
-   ./tgo.sh install
+   ./xai.sh down
+   ./xai.sh install
    ```
 
 ## 获取帮助
@@ -190,10 +190,10 @@ sudo systemctl restart docker
 
 1. 查看完整日志：
    ```bash
-   docker compose logs > tgo-logs.txt
+   docker compose logs > xai-logs.txt
    ```
 
-2. 在 [GitHub Issues](https://github.com/tgoai/tgo/issues) 提交问题，附上：
+2. 在 [GitHub Issues](https://github.com/zzxym/xai/issues) 提交问题，附上：
    - 操作系统版本
    - Docker 版本
    - 错误日志

@@ -6,11 +6,11 @@ sidebar_position: 3
 
 # Debug Tools
 
-TGO includes built-in debug tools to help you troubleshoot issues and monitor system status.
+XAI includes built-in debug tools to help you troubleshoot issues and monitor system status.
 
 ## Built-in Debug Tools
 
-TGO provides the following debug tool containers:
+XAI provides the following debug tool containers:
 
 | Tool | Purpose | Access URL |
 |------|---------|------------|
@@ -20,13 +20,13 @@ TGO provides the following debug tool containers:
 ## Start Debug Tools
 
 ```bash
-./tgo.sh tools start
+./xai.sh tools start
 ```
 
 ## Stop Debug Tools
 
 ```bash
-./tgo.sh tools stop
+./xai.sh tools stop
 ```
 
 ## Kafka UI
@@ -67,9 +67,9 @@ Adminer is a lightweight database management tool.
 |-----------|-------|
 | System | PostgreSQL |
 | Server | `postgres` |
-| Username | `tgo` (or check `POSTGRES_USER` in `.env`) |
-| Password | `tgo` (or check `POSTGRES_PASSWORD` in `.env`) |
-| Database | `tgo` (or check `POSTGRES_DB` in `.env`) |
+| Username | `xai` (or check `POSTGRES_USER` in `.env`) |
+| Password | `xai` (or check `POSTGRES_PASSWORD` in `.env`) |
+| Database | `xai` (or check `POSTGRES_DB` in `.env`) |
 
 ### Access
 
@@ -86,15 +86,15 @@ docker compose logs -f
 ### View Specific Service Logs
 
 ```bash
-docker compose logs -f tgo-api
-docker compose logs -f tgo-ai
-docker compose logs -f tgo-rag
+docker compose logs -f xai-api
+docker compose logs -f xai-ai
+docker compose logs -f xai-rag
 ```
 
 ### View Last N Lines
 
 ```bash
-docker compose logs --tail=100 tgo-api
+docker compose logs --tail=100 xai-api
 ```
 
 ## Container Debugging
@@ -102,8 +102,8 @@ docker compose logs --tail=100 tgo-api
 ### Enter Container
 
 ```bash
-docker compose exec tgo-api bash
-docker compose exec tgo-ai bash
+docker compose exec xai-api bash
+docker compose exec xai-ai bash
 ```
 
 ### Check Container Status
@@ -123,7 +123,7 @@ docker stats
 Use the `doctor` command for comprehensive health check:
 
 ```bash
-./tgo.sh doctor
+./xai.sh doctor
 ```
 
 This command checks:
@@ -140,6 +140,6 @@ This command checks:
 Debug tools are only for development and debugging environments. In production:
 
 1. Don't expose debug tool ports to the public internet
-2. Stop tools when done: `./tgo.sh tools stop`
+2. Stop tools when done: `./xai.sh tools stop`
 3. Change default database passwords
 :::

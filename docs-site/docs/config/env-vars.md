@@ -6,22 +6,22 @@ sidebar_position: 1
 
 # 环境变量
 
-TGO 使用环境变量来配置各项服务。本页介绍主要的配置文件和常用环境变量。
+XAI 使用环境变量来配置各项服务。本页介绍主要的配置文件和常用环境变量。
 
 ## 配置文件结构
 
-TGO 的配置分为两层：
+XAI 的配置分为两层：
 
 ```
-tgo/
+xai/
 ├── .env                    # 全局配置（端口、主机等）
 └── envs/                   # 各服务独立配置
-    ├── tgo-api.env
-    ├── tgo-ai.env
-    ├── tgo-rag.env
-    ├── tgo-platform.env
-    ├── tgo-web.env
-    ├── tgo-widget-app.env
+    ├── xai-api.env
+    ├── xai-ai.env
+    ├── xai-rag.env
+    ├── xai-platform.env
+    ├── xai-web.env
+    ├── xai-widget-app.env
     └── wukongim.env
 ```
 
@@ -35,9 +35,9 @@ tgo/
 | `VITE_API_BASE_URL` | 前端 API 地址 | `http://localhost` |
 | `NGINX_PORT` | HTTP 端口 | `80` |
 | `NGINX_SSL_PORT` | HTTPS 端口 | `443` |
-| `POSTGRES_DB` | 数据库名 | `tgo` |
-| `POSTGRES_USER` | 数据库用户 | `tgo` |
-| `POSTGRES_PASSWORD` | 数据库密码 | `tgo` |
+| `POSTGRES_DB` | 数据库名 | `xai` |
+| `POSTGRES_USER` | 数据库用户 | `xai` |
+| `POSTGRES_PASSWORD` | 数据库密码 | `xai` |
 
 ### 修改全局配置
 
@@ -50,13 +50,13 @@ vi .env
 修改后需要重启服务：
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ## 服务配置（envs/）
 
-### tgo-api.env
+### xai-api.env
 
 API 服务配置：
 
@@ -68,7 +68,7 @@ API 服务配置：
 | `API_BASE_URL` | API 公开地址 | `http://localhost:8000` |
 | `MAX_FILE_SIZE` | 最大文件上传大小 | `10485760` (10MB) |
 
-### tgo-ai.env
+### xai-ai.env
 
 AI 服务配置：
 
@@ -76,11 +76,11 @@ AI 服务配置：
 |------|------|--------|
 | `PORT` | 服务端口 | `8081` |
 | `LOG_LEVEL` | 日志级别 | `DEBUG` |
-| `API_SERVICE_URL` | API 服务地址 | `http://tgo-api:8001` |
-| `RAG_SERVICE_URL` | RAG 服务地址 | `http://tgo-rag:8082` |
-| `MCP_SERVICE_URL` | MCP 服务地址 | `http://tgo-mcp-v4:8084` |
+| `API_SERVICE_URL` | API 服务地址 | `http://xai-api:8001` |
+| `RAG_SERVICE_URL` | RAG 服务地址 | `http://xai-rag:8082` |
+| `MCP_SERVICE_URL` | MCP 服务地址 | `http://xai-mcp-v4:8084` |
 
-### tgo-rag.env
+### xai-rag.env
 
 RAG 服务配置：
 
@@ -90,7 +90,7 @@ RAG 服务配置：
 | `CHUNK_SIZE` | 文档分块大小 |
 | `CHUNK_OVERLAP` | 分块重叠大小 |
 
-### tgo-web.env / tgo-widget-app.env
+### xai-web.env / xai-widget-app.env
 
 前端应用配置：
 
@@ -101,7 +101,7 @@ RAG 服务配置：
 
 ## WuKongIM 配置
 
-即时通讯服务配置（在 `tgo-api.env` 中）：
+即时通讯服务配置（在 `xai-api.env` 中）：
 
 | 变量 | 说明 | 默认值 |
 |------|------|--------|
@@ -135,7 +135,7 @@ openssl rand -hex 32
 # .env
 POSTGRES_PASSWORD=<强密码>
 
-# envs/tgo-api.env
+# envs/xai-api.env
 SECRET_KEY=<随机密钥>
 LOG_LEVEL=INFO
 ```
@@ -146,9 +146,9 @@ LOG_LEVEL=INFO
 
 ```bash
 # 重启所有服务
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 
 # 或只重启特定服务
-docker compose restart tgo-api
+docker compose restart xai-api
 ```

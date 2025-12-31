@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # 可插点详解
 
-TGO 提供四个可插点，允许插件在不同位置扩展客服系统功能。本文档详细介绍每个可插点的使用场景、输入输出和实现方式。
+XAI 提供四个可插点，允许插件在不同位置扩展客服系统功能。本文档详细介绍每个可插点的使用场景、输入输出和实现方式。
 
 ## 交互模式
 
@@ -178,7 +178,7 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     participant User as 客服人员
-    participant Host as TGO 宿主
+    participant Host as XAI 宿主
     participant Plugin as CRM 插件
     
     Note over Host,Plugin: 渲染阶段
@@ -419,7 +419,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant User as 客服人员
-    participant Host as TGO 宿主
+    participant Host as XAI 宿主
     participant Plugin as 快捷回复插件
     
     User->>Host: 点击"快捷回复"按钮
@@ -461,7 +461,7 @@ sequenceDiagram
   "type": "sidebar_iframe",
   "title": "CRM 系统",
   "icon": "users",
-  "url": "https://your-crm.example.com/tgo-embed",
+  "url": "https://your-crm.example.com/xai-embed",
   "width": 400,
   "min_width": 300,
   "max_width": 600,
@@ -484,7 +484,7 @@ sequenceDiagram
 ```json
 {
   "result": {
-    "url": "https://your-app.example.com/tgo-plugin",
+    "url": "https://your-app.example.com/xai-plugin",
     "title": "CRM 系统",
     "icon": "users",
     "width": 400,
@@ -504,7 +504,7 @@ iframe 内的应用通过 `postMessage` 与宿主通讯：
 ```javascript
 // 在 iframe 内
 window.parent.postMessage({
-  type: 'tgo_plugin_message',
+  type: 'xai_plugin_message',
   action: 'insert_text',
   data: {
     text: '从 CRM 插入的内容'
@@ -517,7 +517,7 @@ window.parent.postMessage({
 ```javascript
 // 宿主会自动发送上下文信息
 {
-  type: 'tgo_context_update',
+  type: 'xai_context_update',
   data: {
     visitor_id: 'v_abc123',
     session_id: 's_xyz789',
@@ -541,7 +541,7 @@ window.parent.postMessage({
     window.addEventListener('message', (event) => {
       const { type, data } = event.data;
       
-      if (type === 'tgo_context_update') {
+      if (type === 'xai_context_update') {
         currentContext = data;
         updateUI(data);
       }
@@ -555,7 +555,7 @@ window.parent.postMessage({
     // 向输入框插入文本
     function insertText(text) {
       window.parent.postMessage({
-        type: 'tgo_plugin_message',
+        type: 'xai_plugin_message',
         action: 'insert_text',
         data: { text }
       }, '*');
@@ -564,7 +564,7 @@ window.parent.postMessage({
     // 发送消息给访客
     function sendMessage(content) {
       window.parent.postMessage({
-        type: 'tgo_plugin_message',
+        type: 'xai_plugin_message',
         action: 'send_message',
         data: { content, content_type: 'text' }
       }, '*');
@@ -642,7 +642,7 @@ window.parent.postMessage({
       "required": ["api_endpoint", "api_key"]
     },
     
-    "setup_guide": "# 接入指南\n\n## 步骤一：获取 API 密钥\n\n1. 登录平台后台\n2. 进入「开发者设置」\n3. 创建新的 API 密钥\n\n## 步骤二：配置 Webhook\n\n将以下地址配置为消息回调地址：\n\n```\nhttps://your-tgo-domain.com/api/webhooks/custom-im\n```\n\n## 步骤三：测试连接\n\n保存配置后，点击「测试连接」验证配置是否正确。",
+    "setup_guide": "# 接入指南\n\n## 步骤一：获取 API 密钥\n\n1. 登录平台后台\n2. 进入「开发者设置」\n3. 创建新的 API 密钥\n\n## 步骤二：配置 Webhook\n\n将以下地址配置为消息回调地址：\n\n```\nhttps://your-xai-domain.com/api/webhooks/custom-im\n```\n\n## 步骤三：测试连接\n\n保存配置后，点击「测试连接」验证配置是否正确。",
     
     "webhook_endpoint": "/api/webhooks/custom-im",
     
@@ -699,7 +699,7 @@ window.parent.postMessage({
 
 #### 接收消息（Webhook）
 
-外部平台通过 Webhook 发送消息到 TGO：
+外部平台通过 Webhook 发送消息到 XAI：
 
 ```json
 POST /api/webhooks/custom-im
@@ -723,7 +723,7 @@ Content-Type: application/json
 
 #### 发送消息
 
-TGO 通过插件发送消息到外部平台：
+XAI 通过插件发送消息到外部平台：
 
 ```json
 {
@@ -756,7 +756,7 @@ TGO 通过插件发送消息到外部平台：
 
 ## 图标参考
 
-TGO 使用 [Lucide](https://lucide.dev/icons/) 图标库，常用图标：
+XAI 使用 [Lucide](https://lucide.dev/icons/) 图标库，常用图标：
 
 | 图标名 | 用途 |
 |--------|------|

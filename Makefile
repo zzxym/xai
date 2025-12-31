@@ -1,8 +1,8 @@
-# Convenience Makefile for TGO deploy workflows (macOS-friendly notifications)
+# Convenience Makefile for XAI deploy workflows (macOS-friendly notifications)
 # Usage examples:
-#   make build SERVICE=tgo-api          # build+restart one service
+#   make build SERVICE=xai-api          # build+restart one service
 #   make build-all                      # build+restart all services
-#   make build-api                      # shorthand for tgo-api
+#   make build-api                      # shorthand for xai-api
 
 SHELL := /bin/sh
 OS := $(shell uname)
@@ -45,30 +45,30 @@ build-all:
 
 # Convenience shorthands (call the generic build target)
 build-api:
-	@$(MAKE) build SERVICE=tgo-api
+	@$(MAKE) build SERVICE=xai-api
 
 build-ai:
-	@$(MAKE) build SERVICE=tgo-ai
+	@$(MAKE) build SERVICE=xai-ai
 
 build-rag:
-	@$(MAKE) build SERVICE=tgo-rag
+	@$(MAKE) build SERVICE=xai-rag
 
 build-rag-worker:
-	@$(MAKE) build SERVICE=tgo-rag-worker
+	@$(MAKE) build SERVICE=xai-rag-worker
 
 build-rag-beat:
-	@$(MAKE) build SERVICE=tgo-rag-beat
+	@$(MAKE) build SERVICE=xai-rag-beat
 
 build-rag-flower:
-	@$(MAKE) build SERVICE=tgo-rag-flower
+	@$(MAKE) build SERVICE=xai-rag-flower
 
 
 build-web:
-	@$(MAKE) build SERVICE=tgo-web
+	@$(MAKE) build SERVICE=xai-web
 
 build-widget:
-	@$(MAKE) build SERVICE=tgo-widget-app
+	@$(MAKE) build SERVICE=xai-widget-app
 
 build-platform:
-	@$(MAKE) build SERVICE=tgo-platform
+	@$(MAKE) build SERVICE=xai-platform
 

@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="https://tgo.ai">官网</a> | <a href="https://tgo.ai">文档</a>
+  <a href="https://xai.ai">官网</a> | <a href="https://xai.ai">文档</a>
 </p>
 
-## TGO 介绍
+## XAI 介绍
 
-TGO 是一个开源的 AI 智能体客服平台，致力于帮助企业"组建智能体团队为客户服务"。它集成了多渠道接入、智能体编排、知识库管理（RAG）、人工坐席协作等核心功能。
+XAI 是一个开源的 AI 智能体客服平台，致力于帮助企业"组建智能体团队为客户服务"。它集成了多渠道接入、智能体编排、知识库管理（RAG）、人工坐席协作等核心功能。
 
 <img src="resources/home.png" width="100%">
 
@@ -59,7 +59,7 @@ TGO 是一个开源的 AI 智能体客服平台，致力于帮助企业"组建�
 ## 🏗️ 系统架构
 
 <p align="center">
-  <img src="resources/architecture.svg" width="100%" alt="TGO 系统架构图">
+  <img src="resources/architecture.svg" width="100%" alt="XAI 系统架构图">
 </p>
 
 ## 产品预览
@@ -82,14 +82,14 @@ TGO 是一个开源的 AI 智能体客服平台，致力于帮助企业"组建�
 在服务器上运行以下命令即可完成检查、克隆并启动服务：
 
 ```bash
-REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap.sh | bash
+REF=latest curl -fsSL https://raw.githubusercontent.com/zzxym/xai/main/bootstrap.sh | bash
 ```
 
 > **中国境内用户推荐使用国内加速版**（使用 Gitee 和阿里云镜像）：
 > ```bash
-> REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+> REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 > ```
 
 ---
 
-更多详细信息请参阅 [文档](https://tgo.ai)。
+更多详细信息请参阅 [文档](https://xai.ai)。

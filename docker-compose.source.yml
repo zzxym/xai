@@ -1,48 +1,48 @@
 services:
   # RAG services (reuse same image, override build context when in source mode)
-  tgo-rag-worker:
-    image: tgo-rag:local
+  xai-rag-worker:
+    image: xai-rag:local
     build:
-      context: ./repos/tgo-rag
+      context: ./repos/xai-rag
 
-  tgo-rag-beat:
-    image: tgo-rag:local
+  xai-rag-beat:
+    image: xai-rag:local
     build:
-      context: ./repos/tgo-rag
+      context: ./repos/xai-rag
 
-  tgo-rag-flower:
-    image: tgo-rag:local
+  xai-rag-flower:
+    image: xai-rag:local
     build:
-      context: ./repos/tgo-rag
+      context: ./repos/xai-rag
 
-  tgo-rag:
-    image: tgo-rag:local
+  xai-rag:
+    image: xai-rag:local
     build:
-      context: ./repos/tgo-rag
+      context: ./repos/xai-rag
 
   # AI service
-  tgo-ai:
-    image: tgo-ai:local
+  xai-ai:
+    image: xai-ai:local
     build:
-      context: ./repos/tgo-ai
+      context: ./repos/xai-ai
 
   # API service
-  tgo-api:
-    image: tgo-api:local
+  xai-api:
+    image: xai-api:local
     build:
-      context: ./repos/tgo-api
+      context: ./repos/xai-api
 
   # Platform service
-  tgo-platform:
-    image: tgo-platform:local
+  xai-platform:
+    image: xai-platform:local
     build:
-      context: ./repos/tgo-platform
+      context: ./repos/xai-platform
 
   # Customer-facing web app
-  tgo-web:
-    image: tgo-web:local
+  xai-web:
+    image: xai-web:local
     build:
-      context: ./repos/tgo-web
+      context: ./repos/xai-web
       args:
         VITE_WIDGET_PREVIEW_URL: ${VITE_WIDGET_PREVIEW_URL:-http://localhost:${WIDGET_PORT:-3001}}
     environment:
@@ -51,10 +51,10 @@ services:
       VITE_DEBUG_MODE: ${VITE_DEBUG_MODE:-false}
 
   # Widget app
-  tgo-widget-app:
-    image: tgo-widget-app:local
+  xai-widget-app:
+    image: xai-widget-app:local
     build:
-      context: ./repos/tgo-widget-app
+      context: ./repos/xai-widget-app
       args:
         VITE_API_BASE: ${VITE_API_BASE:-http://localhost:${API_PORT:-8000}}
     environment:

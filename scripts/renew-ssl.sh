@@ -7,7 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-CONFIG_FILE="$PROJECT_ROOT/data/.tgo-domain-config"
+CONFIG_FILE="$PROJECT_ROOT/data/.xai-domain-config"
 CERTBOT_DIR="$PROJECT_ROOT/data/certbot"
 SSL_DIR="$PROJECT_ROOT/data/nginx/ssl"
 

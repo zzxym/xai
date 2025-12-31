@@ -75,8 +75,8 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'doc',
-          id: 'development/tgo-command',
-          label: 'tgo 命令',
+          id: 'development/xai-command',
+          label: 'xai 命令',
         },
       ],
     },

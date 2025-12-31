@@ -6,7 +6,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-CONFIG_FILE="$PROJECT_ROOT/data/.tgo-domain-config"
+CONFIG_FILE="$PROJECT_ROOT/data/.xai-domain-config"
 NGINX_CONF_DIR="$PROJECT_ROOT/data/nginx/conf.d"
 ENV_FILE="$PROJECT_ROOT/.env"
 
@@ -59,7 +59,7 @@ API_DOMAIN=${API_DOMAIN:-localhost}
 WS_DOMAIN=${WS_DOMAIN:-localhost}
 
 # -----------------------------------------------------------------------------
-# Upload / Proxy settings (for /api -> tgo-api)
+# Upload / Proxy settings (for /api -> xai-api)
 # Configure via root .env:
 #   - NGINX_CLIENT_MAX_BODY_SIZE=50m   (preferred, nginx syntax)
 #   - or NGINX_MAX_UPLOAD_SIZE_MB=50   (will be converted to 50m)
@@ -93,8 +93,8 @@ cat > "$NGINX_CONF_DIR/default.conf" << 'NGINX_CONFIG'
 resolver 127.0.0.11 ipv6=off;
 # Decide which upstream (web vs widget) should serve frontend traffic based on Referer
 map $http_referer $assets_upstream {
-    ~*/widget(/|$)  tgo-widget-app:80;
-    default          tgo-web:80;
+    ~*/widget(/|$)  xai-widget-app:80;
+    default          xai-web:80;
 }
 
 # HTTP server block - redirect to HTTPS or serve directly
@@ -131,7 +131,7 @@ else
     # Strip /api prefix when forwarding to backend
     location ~ ^/api(/|$) {
         rewrite ^/api(/.*)$ $1 break;
-        proxy_pass http://tgo-api:8000;
+        proxy_pass http://xai-api:8000;
         # Upload settings (configured via .env)
         client_max_body_size CLIENT_MAX_BODY_SIZE;
         proxy_request_buffering off;
@@ -151,7 +151,7 @@ else
         # Strip /widget prefix, default to / if nothing after /widget
         rewrite ^/widget(/.*)?$ $1 break;
         rewrite ^$ / break;
-        proxy_pass http://tgo-widget-app:80;
+        proxy_pass http://xai-widget-app:80;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -160,7 +160,7 @@ else
     }
 
     # Static assets for web and widget apps
-    # Decide upstream (tgo-web vs tgo-widget-app) based on Referer
+    # Decide upstream (xai-web vs xai-widget-app) based on Referer
     location /assets/ {
         proxy_pass http://$assets_upstream;
         proxy_set_header Host $host;
@@ -171,7 +171,7 @@ else
     }
 
     # Web / widget HTML and other resources (root path)
-    # Choose upstream (tgo-web or tgo-widget-app) based on Referer
+    # Choose upstream (xai-web or xai-widget-app) based on Referer
     location / {
         proxy_pass http://$assets_upstream;
         proxy_set_header Host $host;
@@ -232,7 +232,7 @@ server {
     ssl_prefer_server_ciphers on;
 
     location / {
-        proxy_pass http://tgo-web:80;
+        proxy_pass http://xai-web:80;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -253,7 +253,7 @@ server {
     ssl_prefer_server_ciphers on;
 
     location / {
-        proxy_pass http://tgo-widget-app:80;
+        proxy_pass http://xai-widget-app:80;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -274,7 +274,7 @@ server {
     ssl_prefer_server_ciphers on;
 
     location / {
-        proxy_pass http://tgo-api:8000;
+        proxy_pass http://xai-api:8000;
         # Upload settings (configured via .env)
         client_max_body_size CLIENT_MAX_BODY_SIZE;
         proxy_request_buffering off;
@@ -339,7 +339,7 @@ server {
     # Strip /api prefix when forwarding to backend
     location ~ ^/api(/|$) {
         rewrite ^/api(/.*)$ $1 break;
-        proxy_pass http://tgo-api:8000;
+        proxy_pass http://xai-api:8000;
         # Upload settings (configured via .env)
         client_max_body_size CLIENT_MAX_BODY_SIZE;
         proxy_request_buffering off;
@@ -359,7 +359,7 @@ server {
         # Strip /widget prefix, default to / if nothing after /widget
         rewrite ^/widget(/.*)?$ $1 break;
         rewrite ^$ / break;
-        proxy_pass http://tgo-widget-app:80;
+        proxy_pass http://xai-widget-app:80;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -369,7 +369,7 @@ server {
 
     # Web service (default, root path)
     location / {
-        proxy_pass http://tgo-web:80;
+        proxy_pass http://xai-web:80;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

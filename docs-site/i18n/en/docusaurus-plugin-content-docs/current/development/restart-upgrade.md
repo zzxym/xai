@@ -6,45 +6,45 @@ sidebar_position: 2
 
 # Restart and Upgrade
 
-This page explains how to manage TGO service start/stop and version upgrades.
+This page explains how to manage XAI service start/stop and version upgrades.
 
 ## Service Management
 
 ### Start Services
 
 ```bash
-./tgo.sh up
+./xai.sh up
 ```
 
 Source mode:
 
 ```bash
-./tgo.sh up --source
+./xai.sh up --source
 ```
 
 ### Stop Services
 
 ```bash
-./tgo.sh down
+./xai.sh down
 ```
 
 Stop and remove data volumes (**data will be lost**):
 
 ```bash
-./tgo.sh down --volumes
+./xai.sh down --volumes
 ```
 
 ### Restart Services
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ### Restart Single Service
 
 ```bash
-docker compose restart tgo-api
+docker compose restart xai-api
 ```
 
 ## Version Upgrade
@@ -52,7 +52,7 @@ docker compose restart tgo-api
 ### Upgrade to Latest Version
 
 ```bash
-./tgo.sh upgrade
+./xai.sh upgrade
 ```
 
 The `upgrade` command automatically:
@@ -65,7 +65,7 @@ The `upgrade` command automatically:
 ### Upgrade Command Options
 
 ```bash
-./tgo.sh upgrade [--source] [--cn]
+./xai.sh upgrade [--source] [--cn]
 ```
 
 | Option | Description |
@@ -79,20 +79,20 @@ The `upgrade` command automatically:
 
 ```bash
 # Initial install with China mirrors
-./tgo.sh install --cn
+./xai.sh install --cn
 
 # Subsequent upgrades auto-use --cn
-./tgo.sh upgrade
+./xai.sh upgrade
 ```
 
-Configuration is saved in `./data/.tgo-install-mode`.
+Configuration is saved in `./data/.xai-install-mode`.
 
 ## Uninstall
 
 ### Stop and Remove Services
 
 ```bash
-./tgo.sh uninstall
+./xai.sh uninstall
 ```
 
 This command will:
@@ -107,7 +107,7 @@ For complete cleanup of all data:
 
 ```bash
 # Stop services
-./tgo.sh down --volumes
+./xai.sh down --volumes
 
 # Remove data directory
 rm -rf ./data
@@ -125,20 +125,20 @@ Main data is stored in `./data` directory:
 
 ```bash
 # Create backup
-tar -czvf tgo-backup-$(date +%Y%m%d).tar.gz ./data
+tar -czvf xai-backup-$(date +%Y%m%d).tar.gz ./data
 ```
 
 ### Restore Data
 
 ```bash
 # Stop services
-./tgo.sh down
+./xai.sh down
 
 # Restore data
-tar -xzvf tgo-backup-20240101.tar.gz
+tar -xzvf xai-backup-20240101.tar.gz
 
 # Start services
-./tgo.sh up
+./xai.sh up
 ```
 
 ### Database Backup
@@ -147,10 +147,10 @@ Backup PostgreSQL database separately:
 
 ```bash
 # Export database
-docker compose exec postgres pg_dump -U tgo tgo > tgo-db-backup.sql
+docker compose exec postgres pg_dump -U xai xai > xai-db-backup.sql
 
 # Restore database
-docker compose exec -T postgres psql -U tgo tgo < tgo-db-backup.sql
+docker compose exec -T postgres psql -U xai xai < xai-db-backup.sql
 ```
 
 ## Health Check
@@ -158,20 +158,20 @@ docker compose exec -T postgres psql -U tgo tgo < tgo-db-backup.sql
 Check all service status:
 
 ```bash
-./tgo.sh doctor
+./xai.sh doctor
 ```
 
 Example output:
 
 ```
 =========================================
-  TGO Service Health Check
+  XAI Service Health Check
 =========================================
 
-  ✅ tgo-api           running (healthy)
-  ✅ tgo-ai            running (healthy)
-  ✅ tgo-rag           running (healthy)
-  ✅ tgo-web           running
+  ✅ xai-api           running (healthy)
+  ✅ xai-ai            running (healthy)
+  ✅ xai-rag           running (healthy)
+  ✅ xai-web           running
   ✅ postgres          running (healthy)
   ✅ redis             running (healthy)
   ✅ nginx             running

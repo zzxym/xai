@@ -39,81 +39,81 @@ echo "1. Checking file modifications..."
 echo ""
 
 # Check if entrypoint scripts exist
-run_test "tgo-web entrypoint script exists" \
-  "[ -f repos/tgo-web/docker-entrypoint.sh ]"
+run_test "xai-web entrypoint script exists" \
+  "[ -f repos/xai-web/docker-entrypoint.sh ]"
 
-run_test "tgo-widget-app entrypoint script exists" \
-  "[ -f repos/tgo-widget-app/docker-entrypoint.sh ]"
+run_test "xai-widget-app entrypoint script exists" \
+  "[ -f repos/xai-widget-app/docker-entrypoint.sh ]"
 
 # Check if entrypoint scripts are executable
-run_test "tgo-web entrypoint is executable" \
-  "[ -x repos/tgo-web/docker-entrypoint.sh ]"
+run_test "xai-web entrypoint is executable" \
+  "[ -x repos/xai-web/docker-entrypoint.sh ]"
 
-run_test "tgo-widget-app entrypoint is executable" \
-  "[ -x repos/tgo-widget-app/docker-entrypoint.sh ]"
+run_test "xai-widget-app entrypoint is executable" \
+  "[ -x repos/xai-widget-app/docker-entrypoint.sh ]"
 
 echo ""
 echo "2. Checking Dockerfile modifications..."
 echo ""
 
 # Check if Dockerfiles have COPY docker-entrypoint.sh
-run_test "tgo-web Dockerfile copies entrypoint" \
-  "grep -q 'COPY docker-entrypoint.sh' repos/tgo-web/Dockerfile"
+run_test "xai-web Dockerfile copies entrypoint" \
+  "grep -q 'COPY docker-entrypoint.sh' repos/xai-web/Dockerfile"
 
-run_test "tgo-widget-app Dockerfile copies entrypoint" \
-  "grep -q 'COPY docker-entrypoint.sh' repos/tgo-widget-app/Dockerfile"
+run_test "xai-widget-app Dockerfile copies entrypoint" \
+  "grep -q 'COPY docker-entrypoint.sh' repos/xai-widget-app/Dockerfile"
 
 # Check if Dockerfiles have ENTRYPOINT
-run_test "tgo-web Dockerfile has ENTRYPOINT" \
-  "grep -q 'ENTRYPOINT.*docker-entrypoint.sh' repos/tgo-web/Dockerfile"
+run_test "xai-web Dockerfile has ENTRYPOINT" \
+  "grep -q 'ENTRYPOINT.*docker-entrypoint.sh' repos/xai-web/Dockerfile"
 
-run_test "tgo-widget-app Dockerfile has ENTRYPOINT" \
-  "grep -q 'ENTRYPOINT.*docker-entrypoint.sh' repos/tgo-widget-app/Dockerfile"
+run_test "xai-widget-app Dockerfile has ENTRYPOINT" \
+  "grep -q 'ENTRYPOINT.*docker-entrypoint.sh' repos/xai-widget-app/Dockerfile"
 
 echo ""
 echo "3. Checking HTML modifications..."
 echo ""
 
 # Check if index.html files load env-config.js
-run_test "tgo-web index.html loads env-config.js" \
-  "grep -q 'env-config.js' repos/tgo-web/index.html"
+run_test "xai-web index.html loads env-config.js" \
+  "grep -q 'env-config.js' repos/xai-web/index.html"
 
-run_test "tgo-widget-app index.html loads env-config.js" \
-  "grep -q 'env-config.js' repos/tgo-widget-app/index.html"
+run_test "xai-widget-app index.html loads env-config.js" \
+  "grep -q 'env-config.js' repos/xai-widget-app/index.html"
 
 echo ""
 echo "4. Checking frontend code modifications..."
 echo ""
 
 # Check if api.ts reads from window.ENV
-run_test "tgo-web api.ts reads window.ENV" \
-  "grep -q 'window.*ENV.*VITE_API_BASE_URL' repos/tgo-web/src/services/api.ts"
+run_test "xai-web api.ts reads window.ENV" \
+  "grep -q 'window.*ENV.*VITE_API_BASE_URL' repos/xai-web/src/services/api.ts"
 
 # Check if url.ts reads from window.ENV
-run_test "tgo-web url.ts reads window.ENV" \
-  "grep -q 'window.*ENV.*VITE_API_BASE_URL' repos/tgo-web/src/utils/url.ts"
+run_test "xai-web url.ts reads window.ENV" \
+  "grep -q 'window.*ENV.*VITE_API_BASE_URL' repos/xai-web/src/utils/url.ts"
 
 # Check if App.tsx reads from window.ENV
-run_test "tgo-widget-app App.tsx reads window.ENV" \
-  "grep -q 'window.*ENV.*VITE_API_BASE' repos/tgo-widget-app/src/App.tsx"
+run_test "xai-widget-app App.tsx reads window.ENV" \
+  "grep -q 'window.*ENV.*VITE_API_BASE' repos/xai-widget-app/src/App.tsx"
 
 echo ""
 echo "5. Checking docker-compose modifications..."
 echo ""
 
 # Check if docker-compose.yml has environment variables
-run_test "docker-compose.yml has API_BASE_URL for tgo-web" \
-  "grep -A 5 'tgo-web:' docker-compose.yml | grep -q 'API_BASE_URL'"
+run_test "docker-compose.yml has API_BASE_URL for xai-web" \
+  "grep -A 5 'xai-web:' docker-compose.yml | grep -q 'API_BASE_URL'"
 
-run_test "docker-compose.yml has API_BASE_URL for tgo-widget-app" \
-  "grep -A 5 'tgo-widget-app:' docker-compose.yml | grep -q 'API_BASE_URL'"
+run_test "docker-compose.yml has API_BASE_URL for xai-widget-app" \
+  "grep -A 5 'xai-widget-app:' docker-compose.yml | grep -q 'API_BASE_URL'"
 
 # Check if docker-compose.source.yml has environment variables
-run_test "docker-compose.source.yml has API_BASE_URL for tgo-web" \
-  "grep -A 5 'tgo-web:' docker-compose.source.yml | grep -q 'API_BASE_URL'"
+run_test "docker-compose.source.yml has API_BASE_URL for xai-web" \
+  "grep -A 5 'xai-web:' docker-compose.source.yml | grep -q 'API_BASE_URL'"
 
-run_test "docker-compose.source.yml has API_BASE_URL for tgo-widget-app" \
-  "grep -A 5 'tgo-widget-app:' docker-compose.source.yml | grep -q 'API_BASE_URL'"
+run_test "docker-compose.source.yml has API_BASE_URL for xai-widget-app" \
+  "grep -A 5 'xai-widget-app:' docker-compose.source.yml | grep -q 'API_BASE_URL'"
 
 echo ""
 echo "6. Checking documentation..."

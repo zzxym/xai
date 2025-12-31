@@ -6,7 +6,7 @@ import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Tgo 文档',
+  title: 'Xai 文档',
   tagline: '开源智能客服系统文档（多智能体 · 知识库 · MCP 工具 · 多渠道接入）',
   favicon: 'img/logo.svg',
 
@@ -16,21 +16,21 @@ const config: Config = {
   },
 
   // 生产环境站点 URL（建议按实际 GitHub Pages 配置修改）
-  // 例如：托管在 https://tgoai.github.io/tgo/ 时：
-  // url: 'https://tgoai.github.io',
-  // baseUrl: '/tgo/',
-  url: 'https://tgo.ai',
+  // 例如：托管在 https://zzxym.github.io/xai/ 时：
+  // url: 'https://zzxym.github.io',
+  // baseUrl: '/xai/',
+  url: 'https://xai.ai',
   baseUrl: '/',
 
   // GitHub Pages 部署相关配置（请按实际仓库替换）
-  organizationName: 'tgoai', // GitHub org/user
-  projectName: 'tgo', // 仓库名
+  organizationName: 'zzxym', // GitHub org/user
+  projectName: 'xai', // 仓库名
 
   onBrokenLinks: 'throw',
 
   scripts: [
     {
-      src: 'https://widget.tgo-ai.com/tgo-widget-sdk.js?api_key=ak_live_qIMhQRx5klxuRHZkDke9HqZC3wi9sB43',
+      src: 'https://widget.xai-ai.com/xai-widget-sdk.js?api_key=ak_live_qIMhQRx5klxuRHZkDke9HqZC3wi9sB43',
       async: true,
     },
   ],
@@ -58,7 +58,7 @@ const config: Config = {
         id: 'api',
         docsPluginId: 'classic',
         config: {
-          tgoApi: {
+          xaiApi: {
             specPath: 'api-specs/openapi.yaml',
             outputDir: 'docs/api',
             sidebarOptions: {
@@ -86,8 +86,8 @@ const config: Config = {
           path: 'docs',
           routeBasePath: '/', // 文档挂在站点根路径
           sidebarPath: './sidebars.ts',
-          // 根据实际仓库调整，当前示例指向 tgo 主仓库
-          editUrl: 'https://github.com/tgoai/tgo/edit/main/docs-site/',
+          // 根据实际仓库调整，当前示例指向 xai 主仓库
+          editUrl: 'https://github.com/zzxym/xai/edit/main/docs-site/',
           // 启用 OpenAPI 文档处理
           docItemComponent: '@theme/ApiItem',
         },
@@ -106,9 +106,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'tgo',
+      title: 'xai',
       logo: {
-        alt: 'tgo Logo',
+        alt: 'xai Logo',
         src: 'img/logo.svg',
       },
       hideOnScroll: true,
@@ -130,7 +130,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/tgoai/tgo',
+          href: 'https://github.com/zzxym/xai',
           label: 'GitHub',
           position: 'right',
         },
@@ -139,7 +139,7 @@ const config: Config = {
     footer: {
       style: 'light',
       links: [],
-      copyright: `Copyright © ${new Date().getFullYear()} tgo.`,
+      copyright: `Copyright © ${new Date().getFullYear()} xai.`,
     },
     prism: {
       theme: prismThemes.github,

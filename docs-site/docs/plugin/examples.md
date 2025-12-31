@@ -17,7 +17,7 @@ sidebar_position: 6
 ```python
 #!/usr/bin/env python3
 """
-TGO 插件示例 - CRM 客户信息
+XAI 插件示例 - CRM 客户信息
 展示客户档案、订单记录、会员信息
 通过 Unix Socket 与宿主程序通讯
 """
@@ -40,11 +40,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-class TGOPlugin:
-    """TGO 插件基类 - 客户端模式"""
+class XAIPlugin:
+    """XAI 插件基类 - 客户端模式"""
     
-    # TGO 宿主程序的 Socket 路径
-    TGO_SOCKET_PATH = "/var/run/tgo/tgo.sock"
+    # XAI 宿主程序的 Socket 路径
+    XAI_SOCKET_PATH = "/var/run/xai/xai.sock"
     
     def __init__(self, plugin_name: str, version: str = "1.0.0"):
         self.plugin_name = plugin_name
@@ -53,10 +53,10 @@ class TGOPlugin:
         self.sock = None
     
     def connect(self):
-        """连接到 TGO 宿主程序"""
+        """连接到 XAI 宿主程序"""
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.sock.connect(self.TGO_SOCKET_PATH)
-        logger.info(f"已连接到 TGO: {self.TGO_SOCKET_PATH}")
+        self.sock.connect(self.XAI_SOCKET_PATH)
+        logger.info(f"已连接到 XAI: {self.XAI_SOCKET_PATH}")
     
     def disconnect(self):
         """断开连接"""
@@ -183,13 +183,13 @@ class TGOPlugin:
                     self.send_error(request_id, -32603, str(e))
         
         except ConnectionRefusedError:
-            logger.error(f"无法连接到 TGO: {self.TGO_SOCKET_PATH}")
+            logger.error(f"无法连接到 XAI: {self.XAI_SOCKET_PATH}")
             sys.exit(1)
         finally:
             self.disconnect()
 
 
-class CRMPlugin(TGOPlugin):
+class CRMPlugin(XAIPlugin):
     """CRM 客户信息插件"""
     
     def __init__(self):
@@ -489,20 +489,20 @@ if __name__ == "__main__":
 ```javascript
 #!/usr/bin/env node
 /**
- * TGO 插件示例 - CRM 客户信息
- * 插件作为客户端，连接到 TGO 宿主程序
+ * XAI 插件示例 - CRM 客户信息
+ * 插件作为客户端，连接到 XAI 宿主程序
  */
 const net = require('net');
 
-// TGO 宿主程序的 Socket 路径
-const TGO_SOCKET_PATH = '/var/run/tgo/tgo.sock';
+// XAI 宿主程序的 Socket 路径
+const XAI_SOCKET_PATH = '/var/run/xai/xai.sock';
 
 // 日志输出到 stderr
 function log(level, message) {
   console.error(`[${level}] ${message}`);
 }
 
-class TGOPlugin {
+class XAIPlugin {
   constructor(pluginName, version = '1.0.0') {
     this.pluginName = pluginName;
     this.version = version;
@@ -581,8 +581,8 @@ class TGOPlugin {
   }
 
   run() {
-    this.client = net.createConnection(TGO_SOCKET_PATH, () => {
-      log('INFO', `已连接到 TGO: ${TGO_SOCKET_PATH}`);
+    this.client = net.createConnection(XAI_SOCKET_PATH, () => {
+      log('INFO', `已连接到 XAI: ${XAI_SOCKET_PATH}`);
       this.register();
     });
 
@@ -644,7 +644,7 @@ class TGOPlugin {
   }
 }
 
-class CRMPlugin extends TGOPlugin {
+class CRMPlugin extends XAIPlugin {
   constructor() {
     super('crm-customer-info', '1.0.0');
   }
@@ -808,17 +808,17 @@ plugin.run();
 ### Python 实现
 
 :::tip 简化示例
-以下示例使用函数式风格编写，实际应用中建议参考「示例一」使用 `TGOPlugin` 基类来处理 Socket 连接和消息收发。
+以下示例使用函数式风格编写，实际应用中建议参考「示例一」使用 `XAIPlugin` 基类来处理 Socket 连接和消息收发。
 :::
 
 ```python
 #!/usr/bin/env python3
 """
-TGO 插件示例 - 快捷回复
+XAI 插件示例 - 快捷回复
 提供常用回复模板和 AI 辅助回复
 
 注意：此为简化示例，省略了 Socket 连接代码
-完整实现请参考示例一的 TGOPlugin 基类
+完整实现请参考示例一的 XAIPlugin 基类
 """
 
 # 预设回复模板
@@ -1010,10 +1010,10 @@ def generate_ai_suggestions(last_messages, input_text):
             {"id": "ai2", "text": "好的，我已经记录下来了，还有其他问题吗？"},
         ]
 
-# 使用 TGOPlugin 基类运行（参考示例一）
-# 以下为处理函数，需配合 TGOPlugin 基类使用
+# 使用 XAIPlugin 基类运行（参考示例一）
+# 以下为处理函数，需配合 XAIPlugin 基类使用
 #
-# class QuickReplyPlugin(TGOPlugin):
+# class QuickReplyPlugin(XAIPlugin):
 #     def __init__(self):
 #         super().__init__(PLUGIN_NAME, PLUGIN_VERSION)
 #     
@@ -1040,14 +1040,14 @@ def generate_ai_suggestions(last_messages, input_text):
 ### Python 实现
 
 :::tip 简化示例
-以下示例展示核心业务逻辑，Socket 连接处理请参考「示例一」的 `TGOPlugin` 基类。
+以下示例展示核心业务逻辑，Socket 连接处理请参考「示例一」的 `XAIPlugin` 基类。
 :::
 
 ```python
 #!/usr/bin/env python3
 """
-TGO 插件示例 - 自定义 IM 平台接入
-继承 TGOPlugin 基类实现（完整基类代码见示例一）
+XAI 插件示例 - 自定义 IM 平台接入
+继承 XAIPlugin 基类实现（完整基类代码见示例一）
 """
 import requests
 from typing import Dict, Any
@@ -1139,7 +1139,7 @@ class CustomIMPlugin:
 登录 IM 平台后台，将以下地址配置为消息回调地址：
 
 ```
-https://your-tgo-domain.com/api/webhooks/custom-im
+https://your-xai-domain.com/api/webhooks/custom-im
 ```
 
 ### 步骤二：填写配置
@@ -1171,7 +1171,7 @@ A: 请检查 API 地址和密钥是否正确，确保网络可以访问 IM 平�
 
 **Q: 如何查看消息日志？**
 
-A: 在 TGO 后台的「渠道管理」中可以查看消息收发日志。
+A: 在 XAI 后台的「渠道管理」中可以查看消息收发日志。
 """,
                 
                 "webhook_endpoint": "/api/webhooks/custom-im",
@@ -1348,7 +1348,7 @@ if __name__ == "__main__":
 ```python
 #!/usr/bin/env python3
 """
-TGO 插件示例 - iframe 应用
+XAI 插件示例 - iframe 应用
 在聊天界面右侧嵌入外部应用
 """
 import sys
@@ -1376,14 +1376,14 @@ def handle_initialize(request):
                     "type": "sidebar_iframe",
                     "title": "CRM 系统",
                     "icon": "users",
-                    "url": "https://crm.example.com/tgo-embed",
+                    "url": "https://crm.example.com/xai-embed",
                     "width": 400
                 },
                 {
                     "type": "sidebar_iframe",
                     "title": "工单系统",
                     "icon": "ticket",
-                    "url": "https://ticket.example.com/tgo-embed",
+                    "url": "https://ticket.example.com/xai-embed",
                     "width": 350
                 }
             ]
@@ -1399,7 +1399,7 @@ def handle_sidebar_iframe_config(request):
             "apps": [
                 {
                     "id": "crm",
-                    "url": "https://crm.example.com/tgo-embed",
+                    "url": "https://crm.example.com/xai-embed",
                     "title": "CRM 系统",
                     "icon": "users",
                     "width": 400,
@@ -1411,7 +1411,7 @@ def handle_sidebar_iframe_config(request):
                 },
                 {
                     "id": "ticket",
-                    "url": "https://ticket.example.com/tgo-embed",
+                    "url": "https://ticket.example.com/xai-embed",
                     "title": "工单系统",
                     "icon": "ticket",
                     "width": 350,
@@ -1421,10 +1421,10 @@ def handle_sidebar_iframe_config(request):
         }
     }
 
-# 使用 TGOPlugin 基类运行（参考示例一）
-# 以下为处理函数，需配合 TGOPlugin 基类使用
+# 使用 XAIPlugin 基类运行（参考示例一）
+# 以下为处理函数，需配合 XAIPlugin 基类使用
 #
-# class DataDashboardPlugin(TGOPlugin):
+# class DataDashboardPlugin(XAIPlugin):
 #     def __init__(self):
 #         super().__init__("data-dashboard", "1.0.0")
 #     
@@ -1451,7 +1451,7 @@ def handle_sidebar_iframe_config(request):
   "version": "1.0.0",
   "description": "CRM 客户信息插件",
   "author": "Your Name",
-  "homepage": "https://github.com/your-org/tgo-crm-plugin",
+  "homepage": "https://github.com/your-org/xai-crm-plugin",
   "license": "MIT",
   
   "runtime": {
@@ -1474,17 +1474,17 @@ def handle_sidebar_iframe_config(request):
 
 ### test_server.py
 
-模拟 TGO 宿主程序，用于测试插件：
+模拟 XAI 宿主程序，用于测试插件：
 
 ```python
 #!/usr/bin/env python3
-"""模拟 TGO 宿主程序 - 测试插件"""
+"""模拟 XAI 宿主程序 - 测试插件"""
 import os
 import socket
 import struct
 import json
 
-TGO_SOCKET_PATH = "/var/run/tgo/tgo.sock"
+XAI_SOCKET_PATH = "/var/run/xai/xai.sock"
 
 def send_message(conn, data):
     json_bytes = json.dumps(data).encode('utf-8')
@@ -1498,18 +1498,18 @@ def recv_message(conn):
     return json.loads(conn.recv(length).decode('utf-8'))
 
 # 准备 Socket
-os.makedirs(os.path.dirname(TGO_SOCKET_PATH), exist_ok=True)
-if os.path.exists(TGO_SOCKET_PATH):
-    os.unlink(TGO_SOCKET_PATH)
+os.makedirs(os.path.dirname(XAI_SOCKET_PATH), exist_ok=True)
+if os.path.exists(XAI_SOCKET_PATH):
+    os.unlink(XAI_SOCKET_PATH)
 
 server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-server.bind(TGO_SOCKET_PATH)
+server.bind(XAI_SOCKET_PATH)
 server.listen(1)
-print(f"[TGO 模拟] 监听: {TGO_SOCKET_PATH}")
-print("[TGO 模拟] 请启动插件...")
+print(f"[XAI 模拟] 监听: {XAI_SOCKET_PATH}")
+print("[XAI 模拟] 请启动插件...")
 
 conn, _ = server.accept()
-print("[TGO 模拟] 插件已连接!")
+print("[XAI 模拟] 插件已连接!")
 
 # 接收 register 请求
 request = recv_message(conn)
@@ -1537,8 +1537,8 @@ send_message(conn, {"jsonrpc": "2.0", "id": 99, "method": "shutdown"})
 recv_message(conn)
 conn.close()
 server.close()
-os.unlink(TGO_SOCKET_PATH)
-print("\n[TGO 模拟] 测试完成!")
+os.unlink(XAI_SOCKET_PATH)
+print("\n[XAI 模拟] 测试完成!")
 ```
 
 ---

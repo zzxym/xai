@@ -1,14 +1,14 @@
-name: tgo-suite
+name: xai-suite
 
 services:
   # Postgres with pgvector extension for RAG
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: tgo-postgres
+    container_name: xai-postgres
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-tgo}
-      POSTGRES_USER: ${POSTGRES_USER:-tgo}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tgo}
+      POSTGRES_DB: ${POSTGRES_DB:-xai}
+      POSTGRES_USER: ${POSTGRES_USER:-xai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-xai}
     # ports:
       # - "${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -23,7 +23,7 @@ services:
   # Redis cache
   redis:
     image: redis:7-alpine
-    container_name: tgo-redis
+    container_name: xai-redis
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - ./data/redis:/data
@@ -37,7 +37,7 @@ services:
   # WuKongIM service
   wukongim:
     image: ghcr.io/wukongim/wukongim:v2
-    container_name: tgo-wukongim
+    container_name: xai-wukongim
     env_file:
       - ./.env
       - ./envs/wukongim.env
@@ -62,26 +62,26 @@ services:
     restart: always
 
   # RAG Celery worker
-  tgo-rag-worker:
-    image: ghcr.io/tgoai/tgo/tgo-rag:latest
-    container_name: tgo-rag-worker
-    hostname: tgo-rag-worker
+  xai-rag-worker:
+    image: ghcr.io/zzxym/xai/xai-rag:latest
+    container_name: xai-rag-worker
+    hostname: xai-rag-worker
     env_file:
       - ./.env
-      - ./envs/tgo-rag.env
+      - ./envs/xai-rag.env
     volumes:
-      - ./data/tgo-rag/uploads:/app/uploads
+      - ./data/xai-rag/uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-      tgo-rag:
+      xai-rag:
         condition: service_started
     command: >
-      sh -c "celery -A src.rag_service.tasks.celery_app worker --loglevel=info --hostname=worker@tgo-rag-worker"
+      sh -c "celery -A src.rag_service.tasks.celery_app worker --loglevel=info --hostname=worker@xai-rag-worker"
     healthcheck:
-      test: ["CMD-SHELL", "celery -A src.rag_service.tasks.celery_app inspect ping -d worker@tgo-rag-worker --timeout=10 || exit 1"]
+      test: ["CMD-SHELL", "celery -A src.rag_service.tasks.celery_app inspect ping -d worker@xai-rag-worker --timeout=10 || exit 1"]
       interval: 30s
       timeout: 15s
       retries: 3
@@ -89,18 +89,18 @@ services:
     restart: unless-stopped
 
   # RAG Celery beat (scheduler)
-  tgo-rag-beat:
-    image: ghcr.io/tgoai/tgo/tgo-rag:latest
-    container_name: tgo-rag-beat
+  xai-rag-beat:
+    image: ghcr.io/zzxym/xai/xai-rag:latest
+    container_name: xai-rag-beat
     env_file:
       - ./.env
-      - ./envs/tgo-rag.env
+      - ./envs/xai-rag.env
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-      tgo-rag:
+      xai-rag:
         condition: service_started
     command: >
       sh -c "celery -A src.rag_service.tasks.celery_app beat --loglevel=info"
@@ -113,18 +113,18 @@ services:
     restart: unless-stopped
 
   # RAG Flower (Celery monitoring UI)
-  tgo-rag-flower:
-    image: ghcr.io/tgoai/tgo/tgo-rag:latest
-    container_name: tgo-rag-flower
+  xai-rag-flower:
+    image: ghcr.io/zzxym/xai/xai-rag:latest
+    container_name: xai-rag-flower
     env_file:
       - ./.env
-      - ./envs/tgo-rag.env
+      - ./envs/xai-rag.env
     # ports:
       # - "5555:5555"  
     depends_on:
       redis:
         condition: service_healthy
-      tgo-rag:
+      xai-rag:
         condition: service_started
     command: >
       sh -c "celery -A src.rag_service.tasks.celery_app flower --port=5555"
@@ -137,17 +137,17 @@ services:
     restart: unless-stopped
 
   # RAG service
-  tgo-rag:
-    image: ghcr.io/tgoai/tgo/tgo-rag:latest
-    container_name: tgo-rag
+  xai-rag:
+    image: ghcr.io/zzxym/xai/xai-rag:latest
+    container_name: xai-rag
     env_file:
       - ./.env
-      - ./envs/tgo-rag.env
+      - ./envs/xai-rag.env
     depends_on:
       - postgres
       - redis
     volumes:
-      - ./data/tgo-rag/uploads:/app/uploads
+      - ./data/xai-rag/uploads:/app/uploads
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8082/health || exit 1"]
       interval: 30s
@@ -157,18 +157,18 @@ services:
     restart: unless-stopped
 
   # AI service
-  tgo-ai:
-    image: ghcr.io/tgoai/tgo/tgo-ai:latest
-    container_name: tgo-ai
+  xai-ai:
+    image: ghcr.io/zzxym/xai/xai-ai:latest
+    container_name: xai-ai
     env_file:
       - ./.env
-      - ./envs/tgo-ai.env
+      - ./envs/xai-ai.env
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_started
-      tgo-rag:
+      xai-rag:
         condition: service_started
     command: >
       sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8081"
@@ -181,21 +181,21 @@ services:
     restart: unless-stopped
 
   # API service
-  tgo-api:
-    image: ghcr.io/tgoai/tgo/tgo-api:latest
-    container_name: tgo-api
+  xai-api:
+    image: ghcr.io/zzxym/xai/xai-api:latest
+    container_name: xai-api
     env_file:
-      - ./envs/tgo-api.env
+      - ./envs/xai-api.env
       - ./.env
     depends_on:
-      - tgo-ai
+      - xai-ai
       - postgres
       - redis
     environment:
       API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost/api}
     volumes:
       # Persist API uploads (chat files, platform logos, etc.) under unified data directory
-      - ./data/tgo-api/uploads:/app/uploads
+      - ./data/xai-api/uploads:/app/uploads
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
@@ -205,14 +205,14 @@ services:
     restart: unless-stopped
 
   # Platform service
-  tgo-platform:
-    image: ghcr.io/tgoai/tgo/tgo-platform:latest
-    container_name: tgo-platform
+  xai-platform:
+    image: ghcr.io/zzxym/xai/xai-platform:latest
+    container_name: xai-platform
     env_file:
       - ./.env
-      - ./envs/tgo-platform.env
+      - ./envs/xai-platform.env
     depends_on:
-      - tgo-api
+      - xai-api
       - postgres
       - redis
       - wukongim
@@ -225,18 +225,18 @@ services:
     restart: unless-stopped
 
   # Customer service web (React build -> nginx)
-  tgo-web:
-    image: ghcr.io/tgoai/tgo/tgo-web:latest
-    container_name: tgo-web
+  xai-web:
+    image: ghcr.io/zzxym/xai/xai-web:latest
+    container_name: xai-web
     environment:
       # Runtime environment variables (injected by docker-entrypoint.sh into env-config.js)
-      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://tgo-api:8000}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://xai-api:8000}
       VITE_DEBUG_MODE: ${VITE_DEBUG_MODE:-false}
       VITE_WIDGET_PREVIEW_URL: ${VITE_WIDGET_PREVIEW_URL:-/widget}
-      VITE_WIDGET_SCRIPT_BASE: ${VITE_WIDGET_SCRIPT_BASE:-/widget/tgo-widget-sdk.js}
+      VITE_WIDGET_SCRIPT_BASE: ${VITE_WIDGET_SCRIPT_BASE:-/widget/xai-widget-sdk.js}
       VITE_WIDGET_DEMO_URL: ${VITE_WIDGET_DEMO_URL:-/widget/demo.html}
     env_file:
-      - ./envs/tgo-web.env
+      - ./envs/xai-web.env
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
@@ -246,14 +246,14 @@ services:
     restart: unless-stopped
 
   # Widget app (React build -> nginx)
-  tgo-widget-app:
-    image: ghcr.io/tgoai/tgo/tgo-widget-app:latest
-    container_name: tgo-widget-app
+  xai-widget-app:
+    image: ghcr.io/zzxym/xai/xai-widget-app:latest
+    container_name: xai-widget-app
     environment:
       # Runtime environment variables (injected by docker-entrypoint.sh)
-      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://tgo-api:8000}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://xai-api:8000}
     env_file:
-      - ./envs/tgo-widget-app.env
+      - ./envs/xai-widget-app.env
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
       interval: 30s
@@ -265,7 +265,7 @@ services:
   # Nginx Reverse Proxy for Domain and SSL Management
   nginx:
     image: nginx:alpine
-    container_name: tgo-nginx
+    container_name: xai-nginx
     ports:
       - "${NGINX_PORT:-80}:80"
       - "${NGINX_SSL_PORT:-443}:443"
@@ -278,9 +278,9 @@ services:
       # Certbot configuration
       - ./data/certbot/conf:/etc/letsencrypt:ro
     depends_on:
-      - tgo-web
-      - tgo-widget-app
-      - tgo-api
+      - xai-web
+      - xai-widget-app
+      - xai-api
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
@@ -292,7 +292,7 @@ services:
   # Certbot for Let's Encrypt certificate management
   certbot:
     image: certbot/certbot:latest
-    container_name: tgo-certbot
+    container_name: xai-certbot
     volumes:
       - ./data/certbot/conf:/etc/letsencrypt
       - ./data/certbot/www:/var/www/certbot

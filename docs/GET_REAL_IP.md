@@ -34,10 +34,10 @@ sudo nano /etc/docker/daemon.json
 sudo systemctl restart docker
 ```
 
-4. 重新启动 TGO 服务：
+4. 重新启动 XAI 服务：
 
 ```bash
-./tgo.sh restart
+./xai.sh restart
 ```
 
 **注意事项：**
@@ -83,7 +83,7 @@ location / {
 ```yaml
 nginx:
   image: nginx:alpine
-  container_name: tgo-nginx
+  container_name: xai-nginx
   network_mode: host
   # 移除 ports 配置，因为 host 模式下直接使用宿主机端口
 ```
@@ -91,7 +91,7 @@ nginx:
 2. 修改 Nginx 配置，使用 `127.0.0.1` 或宿主机 IP 连接其他服务：
 
 ```nginx
-# 将 proxy_pass http://tgo-api:8000 改为使用宿主机回环地址
+# 将 proxy_pass http://xai-api:8000 改为使用宿主机回环地址
 # 需要同时让其他服务暴露端口到宿主机
 ```
 
@@ -109,7 +109,7 @@ nginx:
 
 ```bash
 # 查看 API 日志
-docker logs tgo-api 2>&1 | grep "ip_address"
+docker logs xai-api 2>&1 | grep "ip_address"
 ```
 
 2. 在数据库中检查：
@@ -121,7 +121,7 @@ SELECT id, nickname, ip_address, geo_city FROM visitors ORDER BY created_at DESC
 ## 相关代码
 
 API 获取客户端 IP 的逻辑位于：
-- `repos/tgo-api/app/utils/request.py` - `get_client_ip()` 函数
+- `repos/xai-api/app/utils/request.py` - `get_client_ip()` 函数
 
 该函数按以下优先级获取 IP：
 1. 请求体中提供的 `ip_address` 字段

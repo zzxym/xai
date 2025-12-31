@@ -6,17 +6,17 @@ sidebar_position: 3
 
 # 通讯协议规范
 
-TGO 插件系统采用基于 **Unix Socket** 的 JSON-RPC 2.0 协议进行通讯。本文档详细说明协议规范。
+XAI 插件系统采用基于 **Unix Socket** 的 JSON-RPC 2.0 协议进行通讯。本文档详细说明协议规范。
 
 ## 协议概述
 
 ### 通讯架构
 
-TGO 采用类似 Docker 的 C/S 架构：
+XAI 采用类似 Docker 的 C/S 架构：
 
 ```mermaid
 flowchart LR
-    subgraph TGO[TGO 宿主程序]
+    subgraph XAI[XAI 宿主程序]
         Server[Socket 服务端]
     end
     
@@ -25,7 +25,7 @@ flowchart LR
     Plugin3[插件 C] -->|连接| Server
 ```
 
-- **TGO 宿主程序**：作为 **Socket 服务端**，监听连接
+- **XAI 宿主程序**：作为 **Socket 服务端**，监听连接
 - **插件进程**：作为 **Socket 客户端**，主动连接宿主
 
 ### 通讯方式
@@ -36,14 +36,14 @@ flowchart LR
 
 ### Socket 路径
 
-TGO 宿主程序的 Socket 文件路径：
+XAI 宿主程序的 Socket 文件路径：
 
 ```
-/var/run/tgo/tgo.sock
+/var/run/xai/xai.sock
 ```
 
 插件启动时需要：
-1. 连接到宿主程序的 Socket（`/var/run/tgo/tgo.sock`）
+1. 连接到宿主程序的 Socket（`/var/run/xai/xai.sock`）
 2. 发送 `register` 请求注册插件能力
 3. 等待宿主程序的请求并返回响应
 
@@ -78,7 +78,7 @@ def recv_message(socket):
 
 ## 核心交互模式
 
-TGO 插件采用「**渲染-事件**」两阶段交互模式：
+XAI 插件采用「**渲染-事件**」两阶段交互模式：
 
 ```mermaid
 flowchart LR
@@ -205,10 +205,10 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-    participant Host as TGO 宿主程序
+    participant Host as XAI 宿主程序
     participant Plugin as 插件进程
     
-    Note over Host: 启动并监听 /var/run/tgo/tgo.sock
+    Note over Host: 启动并监听 /var/run/xai/xai.sock
     Plugin->>Host: 连接 Socket
     Plugin->>Host: 发送 register 请求
     Host-->>Plugin: 返回注册结果
@@ -534,7 +534,7 @@ sequenceDiagram
   "jsonrpc": "2.0",
   "id": 4,
   "result": {
-    "url": "https://your-app.example.com/tgo-plugin",
+    "url": "https://your-app.example.com/xai-plugin",
     "title": "CRM 系统",
     "icon": "users",
     "width": 400,

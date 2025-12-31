@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Bootstrap script for one-command TGO deployment
+# Bootstrap script for one-command XAI deployment
 # Usage (remote):  curl -fsSL https://your.host/bootstrap.sh | bash
 # Usage (local):   bash bootstrap.sh
 
 set -euo pipefail
 
 # ---------- Configuration (overridable via env) ----------
-REPO="${REPO:-https://github.com/tgoai/tgo.git}"
-DIR="${DIR:-tgo}"
+REPO="${REPO:-https://github.com/zzxym/xai.git}"
+DIR="${DIR:-xai}"
 REF="${REF:-}"
 
 # ---------- Notifications ----------
@@ -362,7 +362,7 @@ install_docker() {
       sudo usermod -aG docker "$USER" || true
 
       # If the user was not previously in the 'docker' group but is now,
-      # remember this so we can avoid running tgo.sh in the same session,
+      # remember this so we can avoid running xai.sh in the same session,
       # which would still lack Docker permissions.
       if command -v id >/dev/null 2>&1; then
         local groups_after=""
@@ -478,11 +478,11 @@ update_image_tags() {
   local compose_main="$DIR/docker-compose.yml"
   local compose_cn="$DIR/docker-compose.cn.yml"
 
-  echo "[INFO] Setting Docker image tags to '$image_tag' for TGO application services..."
+  echo "[INFO] Setting Docker image tags to '$image_tag' for XAI application services..."
 
   if [ -f "$compose_main" ]; then
     echo "[INFO] Updating $compose_main ..."
-    sed -i.bak -E "s#(ghcr.io/tgoai/tgo/tgo-[^:]+:)[^[:space:]]+#\1${image_tag}#g" "$compose_main" || {
+    sed -i.bak -E "s#(ghcr.io/zzxym/xai/xai-[^:]+:)[^[:space:]]+#\1${image_tag}#g" "$compose_main" || {
       echo "[WARN] Failed to update image tags in $compose_main"
     }
   else
@@ -491,7 +491,7 @@ update_image_tags() {
 
   if [ -f "$compose_cn" ]; then
     echo "[INFO] Updating $compose_cn ..."
-    sed -i.bak -E "s#(registry.cn-shanghai.aliyuncs.com/tgoai/tgo-[^:]+:)[^[:space:]]+#\1${image_tag}#g" "$compose_cn" || {
+    sed -i.bak -E "s#(registry.cn-shanghai.aliyuncs.com/zzxym/xai-[^:]+:)[^[:space:]]+#\1${image_tag}#g" "$compose_cn" || {
       echo "[WARN] Failed to update image tags in $compose_cn"
     }
   else
@@ -507,33 +507,33 @@ main() {
   # If Docker was just installed and we have just added this user to the
   # 'docker' group on Linux, the current shell will not yet see that group.
   # In that case, instruct the user to start a new session instead of
-  # continuing into tgo.sh install, which would hit permission errors.
+  # continuing into xai.sh install, which would hit permission errors.
   detect_os
   if [ "$OS_TYPE" = "linux" ] && [ "${DOCKER_GROUP_JUST_ADDED:-0}" -eq 1 ]; then
     echo "[INFO] Docker Engine was installed and your user was just added to the 'docker' group." >&2
     echo "[INFO] To use Docker without sudo, you must start a new shell session so the new group membership is applied." >&2
     echo >&2
     echo "Next steps (choose one):" >&2
-    echo "  1) Log out and log back in, then run (from your tgo-deploy repo directory):" >&2
-    echo "       ./tgo.sh install" >&2
+    echo "  1) Log out and log back in, then run (from your xai-deploy repo directory):" >&2
+    echo "       ./xai.sh install" >&2
     echo "     OR" >&2
     echo "  2) In this terminal, run:" >&2
     echo "       newgrp docker" >&2
-    echo "       ./tgo.sh install" >&2
+    echo "       ./xai.sh install" >&2
     echo >&2
     echo "[INFO] Exiting bootstrap now so you can restart your session with Docker permissions." >&2
     return
   fi
 
-  # If we're already inside a tgo-deploy working dir, run tgo.sh install
-  if [ -f "./tgo.sh" ] && [ -f "./docker-compose.yml" ]; then
-    echo "[INFO] Detected existing tgo-deploy checkout in $(pwd). Running ./tgo.sh install..."
-    ./tgo.sh install
+  # If we're already inside a xai-deploy working dir, run xai.sh install
+  if [ -f "./xai.sh" ] && [ -f "./docker-compose.yml" ]; then
+    echo "[INFO] Detected existing xai-deploy checkout in $(pwd). Running ./xai.sh install..."
+    ./xai.sh install
     return
   fi
 
 
-  # Otherwise, clone the repo to DIR and run tgo.sh install
+  # Otherwise, clone the repo to DIR and run xai.sh install
   if [ -d "$DIR/.git" ]; then
     echo "[OK] Repository already present: $DIR"
   else
@@ -575,11 +575,11 @@ main() {
     update_image_tags "$REF"
   fi
 
-  if [ -f "$DIR/tgo.sh" ]; then
-    echo "[RUN] (cd $DIR && ./tgo.sh install)"
-    (cd "$DIR" && ./tgo.sh install)
+  if [ -f "$DIR/xai.sh" ]; then
+    echo "[RUN] (cd $DIR && ./xai.sh install)"
+    (cd "$DIR" && ./xai.sh install)
   else
-    echo "[FATAL] Neither tgo.sh nor deploy.sh found in $DIR" >&2
+    echo "[FATAL] Neither xai.sh nor deploy.sh found in $DIR" >&2
     exit 1
   fi
 

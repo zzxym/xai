@@ -1,10 +1,10 @@
 {
   "title": {
-    "message": "tgo",
+    "message": "xai",
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "tgo Logo",
+    "message": "xai Logo",
     "description": "The alt text of navbar logo"
   },
   "item.label.文档": {

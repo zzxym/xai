@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="https://tgo.ai">Website</a> | <a href="https://tgo.ai">Documentation</a>
+  <a href="https://xai.ai">Website</a> | <a href="https://xai.ai">Documentation</a>
 </p>
 
-## TGO Introduction
+## XAI Introduction
 
-TGO is an open-source AI agent customer service platform dedicated to helping enterprises "Build AI Agent Teams for Customer Service". It integrates multi-channel access, agent orchestration, knowledge base management (RAG), and human agent collaboration.
+XAI is an open-source AI agent customer service platform dedicated to helping enterprises "Build AI Agent Teams for Customer Service". It integrates multi-channel access, agent orchestration, knowledge base management (RAG), and human agent collaboration.
 
 <img src="resources/home_en.png" width="100%">
 
@@ -59,7 +59,7 @@ TGO is an open-source AI agent customer service platform dedicated to helping en
 ## 🏗️ System Architecture
 
 <p align="center">
-  <img src="resources/architecture_en.svg" width="100%" alt="TGO System Architecture">
+  <img src="resources/architecture_en.svg" width="100%" alt="XAI System Architecture">
 </p>
 
 ## Product Preview
@@ -82,14 +82,14 @@ TGO is an open-source AI agent customer service platform dedicated to helping en
 Run the following command on your server to check requirements, clone the repository, and start the services:
 
 ```bash
-REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap.sh | bash
+REF=latest curl -fsSL https://raw.githubusercontent.com/zzxym/xai/main/bootstrap.sh | bash
 ```
 
 > **For users in China** (using Gitee and Aliyun mirrors):
 > ```bash
-> REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+> REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 > ```
 
 ---
 
-For more details, please visit the [Documentation](https://tgo.ai).
+For more details, please visit the [Documentation](https://xai.ai).

@@ -2,7 +2,7 @@ services:
   # Adminer (database management UI)
   adminer:
     image: adminer:latest
-    container_name: tgo-adminer
+    container_name: xai-adminer
     environment:
       - ADMINER_DEFAULT_SERVER=postgres
       - ADMINER_DESIGN=pepa-linha-dark
@@ -10,18 +10,18 @@ services:
     ports:
       - "8888:8080"
     networks:
-      - tgo-suite_default
+      - xai-suite_default
 
   # Redis Insight (Redis management UI)
   redis-insight:
     image: redis/redisinsight:latest
-    container_name: tgo-redis-insight
+    container_name: xai-redis-insight
     ports:
       - "5540:5540"
     volumes:
       - redis-insight-data:/data
     networks:
-      - tgo-suite_default
+      - xai-suite_default
 
 volumes:
   redis-insight-data:
@@ -29,6 +29,6 @@ volumes:
 networks:
   # Reuse the default network from the main compose project so tools
   # can reach core services by name (postgres, redis, etc.)
-  tgo-suite_default:
+  xai-suite_default:
     external: true
 

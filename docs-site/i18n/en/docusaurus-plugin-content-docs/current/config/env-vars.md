@@ -6,22 +6,22 @@ sidebar_position: 1
 
 # Environment Variables
 
-TGO uses environment variables to configure various services. This page introduces the main configuration files and commonly used environment variables.
+XAI uses environment variables to configure various services. This page introduces the main configuration files and commonly used environment variables.
 
 ## Configuration File Structure
 
-TGO configuration is divided into two layers:
+XAI configuration is divided into two layers:
 
 ```
-tgo/
+xai/
 ├── .env                    # Global configuration (ports, host, etc.)
 └── envs/                   # Individual service configurations
-    ├── tgo-api.env
-    ├── tgo-ai.env
-    ├── tgo-rag.env
-    ├── tgo-platform.env
-    ├── tgo-web.env
-    ├── tgo-widget-app.env
+    ├── xai-api.env
+    ├── xai-ai.env
+    ├── xai-rag.env
+    ├── xai-platform.env
+    ├── xai-web.env
+    ├── xai-widget-app.env
     └── wukongim.env
 ```
 
@@ -35,9 +35,9 @@ The `.env` file in the root directory contains global configuration:
 | `VITE_API_BASE_URL` | Frontend API address | `http://localhost` |
 | `NGINX_PORT` | HTTP port | `80` |
 | `NGINX_SSL_PORT` | HTTPS port | `443` |
-| `POSTGRES_DB` | Database name | `tgo` |
-| `POSTGRES_USER` | Database user | `tgo` |
-| `POSTGRES_PASSWORD` | Database password | `tgo` |
+| `POSTGRES_DB` | Database name | `xai` |
+| `POSTGRES_USER` | Database user | `xai` |
+| `POSTGRES_PASSWORD` | Database password | `xai` |
 
 ### Modifying Global Configuration
 
@@ -50,13 +50,13 @@ vi .env
 Restart services after modification:
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ## Service Configuration (envs/)
 
-### tgo-api.env
+### xai-api.env
 
 API service configuration:
 
@@ -68,7 +68,7 @@ API service configuration:
 | `API_BASE_URL` | Public API URL | `http://localhost:8000` |
 | `MAX_FILE_SIZE` | Max file upload size | `10485760` (10MB) |
 
-### tgo-ai.env
+### xai-ai.env
 
 AI service configuration:
 
@@ -76,9 +76,9 @@ AI service configuration:
 |----------|-------------|---------|
 | `PORT` | Service port | `8081` |
 | `LOG_LEVEL` | Log level | `DEBUG` |
-| `API_SERVICE_URL` | API service URL | `http://tgo-api:8001` |
-| `RAG_SERVICE_URL` | RAG service URL | `http://tgo-rag:8082` |
-| `MCP_SERVICE_URL` | MCP service URL | `http://tgo-mcp-v4:8084` |
+| `API_SERVICE_URL` | API service URL | `http://xai-api:8001` |
+| `RAG_SERVICE_URL` | RAG service URL | `http://xai-rag:8082` |
+| `MCP_SERVICE_URL` | MCP service URL | `http://xai-mcp-v4:8084` |
 
 ## Configuration Best Practices
 
@@ -107,7 +107,7 @@ For production, we recommend modifying:
 # .env
 POSTGRES_PASSWORD=<strong-password>
 
-# envs/tgo-api.env
+# envs/xai-api.env
 SECRET_KEY=<random-key>
 LOG_LEVEL=INFO
 ```
@@ -118,9 +118,9 @@ Restart services after any configuration changes:
 
 ```bash
 # Restart all services
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 
 # Or restart specific service
-docker compose restart tgo-api
+docker compose restart xai-api
 ```

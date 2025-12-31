@@ -6,7 +6,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-CONFIG_FILE="$PROJECT_ROOT/data/.tgo-domain-config"
+CONFIG_FILE="$PROJECT_ROOT/data/.xai-domain-config"
 CERTBOT_DIR="$PROJECT_ROOT/data/certbot"
 SSL_DIR="$PROJECT_ROOT/data/nginx/ssl"
 
@@ -42,9 +42,9 @@ if ! command -v docker &> /dev/null; then
 fi
 
 # Check if nginx is running (required for webroot mode)
-if ! docker ps --format '{{.Names}}' | grep -q "^tgo-nginx$"; then
-    echo "[ERROR] tgo-nginx container is not running"
-    echo "[INFO] Please start TGO services first: ./tgo.sh up"
+if ! docker ps --format '{{.Names}}' | grep -q "^xai-nginx$"; then
+    echo "[ERROR] xai-nginx container is not running"
+    echo "[INFO] Please start XAI services first: ./xai.sh up"
     exit 1
 fi
 
@@ -96,7 +96,7 @@ echo "[INFO] Certificates stored in: $SSL_DIR"
 if [ $SUCCESS_COUNT -gt 0 ]; then
     echo ""
     echo "[INFO] Restarting nginx to apply new certificates..."
-    docker restart tgo-nginx >/dev/null 2>&1 && echo "[INFO] Nginx restarted successfully" || echo "[WARN] Could not restart nginx, please run: docker restart tgo-nginx"
+    docker restart xai-nginx >/dev/null 2>&1 && echo "[INFO] Nginx restarted successfully" || echo "[WARN] Could not restart nginx, please run: docker restart xai-nginx"
 fi
 
 if [ $SUCCESS_COUNT -eq 0 ]; then

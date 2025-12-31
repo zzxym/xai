@@ -46,8 +46,8 @@ NGINX_SSL_PORT=8443
 Then restart services:
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ### Insufficient Memory
@@ -56,7 +56,7 @@ Then restart services:
 
 **Solution**:
 
-TGO requires at least 4GB of memory. Check available memory:
+XAI requires at least 4GB of memory. Check available memory:
 
 ```bash
 free -h
@@ -77,7 +77,7 @@ If memory is insufficient:
 Use the China accelerated installation script:
 
 ```bash
-REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 ```
 
 ### Cannot Access Service
@@ -88,7 +88,7 @@ REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bas
 
 1. Check service status:
    ```bash
-   ./tgo.sh doctor
+   ./xai.sh doctor
    ```
 
 2. Check firewall settings:
@@ -120,13 +120,13 @@ REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bas
 
 2. Check all service status:
    ```bash
-   ./tgo.sh doctor
+   ./xai.sh doctor
    ```
 
 3. Try restarting all services:
    ```bash
-   ./tgo.sh down
-   ./tgo.sh up
+   ./xai.sh down
+   ./xai.sh up
    ```
 
 ### Database Connection Failed
@@ -147,8 +147,8 @@ REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bas
 
 3. If database is corrupted, you may need to reinitialize (**Warning: data will be lost**):
    ```bash
-   ./tgo.sh down --volumes
-   ./tgo.sh install
+   ./xai.sh down --volumes
+   ./xai.sh install
    ```
 
 ## Getting Help
@@ -157,10 +157,10 @@ If the above solutions don't resolve your issue:
 
 1. Export complete logs:
    ```bash
-   docker compose logs > tgo-logs.txt
+   docker compose logs > xai-logs.txt
    ```
 
-2. Submit an issue on [GitHub Issues](https://github.com/tgoai/tgo/issues) with:
+2. Submit an issue on [GitHub Issues](https://github.com/zzxym/xai/issues) with:
    - OS version
    - Docker version
    - Error logs

@@ -4,11 +4,11 @@ on:
   push:
     tags:
       - 'v*'
-      - 'tgo-*-v*'
+      - 'xai-*-v*'
   workflow_dispatch:
     inputs:
       services:
-        description: 'Services to build (comma-separated, or leave empty for all). Example: tgo-api,tgo-web'
+        description: 'Services to build (comma-separated, or leave empty for all). Example: xai-api,xai-web'
         required: false
         default: ''
 
@@ -59,9 +59,9 @@ jobs:
             exit 0
           fi
 
-          # Priority 2: Tag prefix (e.g., tgo-api-v1.0.0)
+          # Priority 2: Tag prefix (e.g., xai-api-v1.0.0)
           tag="${{ github.ref_name }}"
-          if [[ $tag =~ ^(tgo-[a-z-]+)-v ]]; then
+          if [[ $tag =~ ^(xai-[a-z-]+)-v ]]; then
             service="${BASH_REMATCH[1]}"
             echo "✓ Tag prefix detected: $tag"
             echo "✓ Building specific service: $service"
@@ -135,7 +135,7 @@ jobs:
           echo "BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
 
       - name: Free up disk space
-        if: matrix.service == 'tgo-rag'
+        if: matrix.service == 'xai-rag'
         run: |
           echo "Disk space before cleanup:"
           df -h
@@ -199,10 +199,10 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}/${{ matrix.service }}:${{ github.ref_name }}
             ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}/${{ matrix.service }}:latest
-            tgoai/${{ matrix.service }}:${{ github.ref_name }}
-            tgoai/${{ matrix.service }}:latest
-            registry.cn-shanghai.aliyuncs.com/tgoai/${{ matrix.service }}:${{ github.ref_name }}
-            registry.cn-shanghai.aliyuncs.com/tgoai/${{ matrix.service }}:latest
+            zzxym/${{ matrix.service }}:${{ github.ref_name }}
+            zzxym/${{ matrix.service }}:latest
+            registry.cn-shanghai.aliyuncs.com/zzxym/${{ matrix.service }}:${{ github.ref_name }}
+            registry.cn-shanghai.aliyuncs.com/zzxym/${{ matrix.service }}:latest
           labels: |
             org.opencontainers.image.source=${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}

@@ -6,45 +6,45 @@ sidebar_position: 2
 
 # 重启和升级
 
-本页介绍如何管理 TGO 服务的启停和版本升级。
+本页介绍如何管理 XAI 服务的启停和版本升级。
 
 ## 服务管理
 
 ### 启动服务
 
 ```bash
-./tgo.sh up
+./xai.sh up
 ```
 
 源码模式：
 
 ```bash
-./tgo.sh up --source
+./xai.sh up --source
 ```
 
 ### 停止服务
 
 ```bash
-./tgo.sh down
+./xai.sh down
 ```
 
 停止并删除数据卷（**会丢失数据**）：
 
 ```bash
-./tgo.sh down --volumes
+./xai.sh down --volumes
 ```
 
 ### 重启服务
 
 ```bash
-./tgo.sh down
-./tgo.sh up
+./xai.sh down
+./xai.sh up
 ```
 
 ### 重启单个服务
 
 ```bash
-docker compose restart tgo-api
+docker compose restart xai-api
 ```
 
 ## 版本升级
@@ -52,7 +52,7 @@ docker compose restart tgo-api
 ### 升级到最新版本
 
 ```bash
-./tgo.sh upgrade
+./xai.sh upgrade
 ```
 
 `upgrade` 命令会自动：
@@ -65,7 +65,7 @@ docker compose restart tgo-api
 ### 升级命令选项
 
 ```bash
-./tgo.sh upgrade [--source] [--cn]
+./xai.sh upgrade [--source] [--cn]
 ```
 
 | 选项 | 说明 |
@@ -79,13 +79,13 @@ docker compose restart tgo-api
 
 ```bash
 # 首次使用国内镜像安装
-./tgo.sh install --cn
+./xai.sh install --cn
 
 # 之后升级自动使用 --cn
-./tgo.sh upgrade
+./xai.sh upgrade
 ```
 
-配置保存在 `./data/.tgo-install-mode` 文件中。
+配置保存在 `./data/.xai-install-mode` 文件中。
 
 ### 升级到特定版本
 
@@ -93,14 +93,14 @@ docker compose restart tgo-api
 
 ```bash
 # 1. 停止服务
-./tgo.sh down
+./xai.sh down
 
 # 2. 拉取特定版本
 git fetch origin
 git checkout v1.0.0
 
 # 3. 重新安装
-./tgo.sh install
+./xai.sh install
 ```
 
 ## 卸载
@@ -108,7 +108,7 @@ git checkout v1.0.0
 ### 停止并删除服务
 
 ```bash
-./tgo.sh uninstall
+./xai.sh uninstall
 ```
 
 该命令会：
@@ -123,7 +123,7 @@ git checkout v1.0.0
 
 ```bash
 # 停止服务
-./tgo.sh down --volumes
+./xai.sh down --volumes
 
 # 删除数据目录
 rm -rf ./data
@@ -141,20 +141,20 @@ rm -rf ./envs
 
 ```bash
 # 创建备份
-tar -czvf tgo-backup-$(date +%Y%m%d).tar.gz ./data
+tar -czvf xai-backup-$(date +%Y%m%d).tar.gz ./data
 ```
 
 ### 恢复数据
 
 ```bash
 # 停止服务
-./tgo.sh down
+./xai.sh down
 
 # 恢复数据
-tar -xzvf tgo-backup-20240101.tar.gz
+tar -xzvf xai-backup-20240101.tar.gz
 
 # 启动服务
-./tgo.sh up
+./xai.sh up
 ```
 
 ### 数据库备份
@@ -163,10 +163,10 @@ tar -xzvf tgo-backup-20240101.tar.gz
 
 ```bash
 # 导出数据库
-docker compose exec postgres pg_dump -U tgo tgo > tgo-db-backup.sql
+docker compose exec postgres pg_dump -U xai xai > xai-db-backup.sql
 
 # 恢复数据库
-docker compose exec -T postgres psql -U tgo tgo < tgo-db-backup.sql
+docker compose exec -T postgres psql -U xai xai < xai-db-backup.sql
 ```
 
 ## 健康检查
@@ -174,20 +174,20 @@ docker compose exec -T postgres psql -U tgo tgo < tgo-db-backup.sql
 检查所有服务状态：
 
 ```bash
-./tgo.sh doctor
+./xai.sh doctor
 ```
 
 输出示例：
 
 ```
 =========================================
-  TGO Service Health Check
+  XAI Service Health Check
 =========================================
 
-  ✅ tgo-api           running (healthy)
-  ✅ tgo-ai            running (healthy)
-  ✅ tgo-rag           running (healthy)
-  ✅ tgo-web           running
+  ✅ xai-api           running (healthy)
+  ✅ xai-ai            running (healthy)
+  ✅ xai-rag           running (healthy)
+  ✅ xai-web           running
   ✅ postgres          running (healthy)
   ✅ redis             running (healthy)
   ✅ nginx             running
@@ -212,8 +212,8 @@ Summary: 7/7 services healthy
 
 3. 重建容器：
    ```bash
-   ./tgo.sh down
-   ./tgo.sh install
+   ./xai.sh down
+   ./xai.sh install
    ```
 
 ### 升级后异常
@@ -222,5 +222,5 @@ Summary: 7/7 services healthy
 2. 回滚到之前版本：
    ```bash
    git checkout <之前的版本>
-   ./tgo.sh install
+   ./xai.sh install
    ```

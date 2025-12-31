@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="https://tgo.ai">公式サイト</a> | <a href="https://tgo.ai">ドキュメント</a>
+  <a href="https://xai.ai">公式サイト</a> | <a href="https://xai.ai">ドキュメント</a>
 </p>
 
-## TGO 紹介
+## XAI 紹介
 
-TGOは、企業が「顧客サービスのためのAIエージェントチームを構築する」ことを支援する、オープンソースのAIエージェントカスタマーサービスプラットフォームです。マルチチャネルアクセス、エージェントオーケストレーション、ナレッジベース管理（RAG）、人間のエージェントとの連携などの主要機能を統合しています。
+XAIは、企業が「顧客サービスのためのAIエージェントチームを構築する」ことを支援する、オープンソースのAIエージェントカスタマーサービスプラットフォームです。マルチチャネルアクセス、エージェントオーケストレーション、ナレッジベース管理（RAG）、人間のエージェントとの連携などの主要機能を統合しています。
 
 <img src="resources/home_jp.png" width="100%">
 
@@ -59,7 +59,7 @@ TGOは、企業が「顧客サービスのためのAIエージェントチーム
 ## 🏗️ システムアーキテクチャ
 
 <p align="center">
-  <img src="resources/architecture_en.svg" width="100%" alt="TGO システムアーキテクチャ">
+  <img src="resources/architecture_en.svg" width="100%" alt="XAI システムアーキテクチャ">
 </p>
 
 ## 製品プレビュー
@@ -82,9 +82,9 @@ TGOは、企業が「顧客サービスのためのAIエージェントチーム
 以下のコマンドをサーバーで実行して、要件を確認し、リポジトリをクローンして、サービスを開始します。
 
 ```bash
-REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap.sh | bash
+REF=latest curl -fsSL https://raw.githubusercontent.com/zzxym/xai/main/bootstrap.sh | bash
 ```
 
 ---
 
-詳細については、[ドキュメント](https://tgo.ai)をご覧ください。
+詳細については、[ドキュメント](https://xai.ai)をご覧ください。

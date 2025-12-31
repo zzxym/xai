@@ -38,11 +38,11 @@ echo "Domain Configuration Tests"
 echo "=========================================="
 echo ""
 
-# Test 1: Check if tgo.sh exists
-run_test "tgo.sh exists" "[ -f '$PROJECT_ROOT/tgo.sh' ]"
+# Test 1: Check if xai.sh exists
+run_test "xai.sh exists" "[ -f '$PROJECT_ROOT/xai.sh' ]"
 
 # Test 2: Check if config command is available
-run_test "config command available" "grep -q 'cmd_config' '$PROJECT_ROOT/tgo.sh'"
+run_test "config command available" "grep -q 'cmd_config' '$PROJECT_ROOT/xai.sh'"
 
 # Test 3: Check if scripts exist
 run_test "generate-nginx-config.sh exists" "[ -f '$PROJECT_ROOT/scripts/generate-nginx-config.sh' ]"
@@ -68,10 +68,10 @@ run_test ".env.example has WIDGET_DOMAIN" "grep -q 'WIDGET_DOMAIN' '$PROJECT_ROO
 run_test ".env.example has API_DOMAIN" "grep -q 'API_DOMAIN' '$PROJECT_ROOT/.env.example'"
 run_test ".env.example has SSL_MODE" "grep -q 'SSL_MODE' '$PROJECT_ROOT/.env.example'"
 
-# Test 8: Check if helper functions exist in tgo.sh
-run_test "ensure_domain_config function exists" "grep -q 'ensure_domain_config()' '$PROJECT_ROOT/tgo.sh'"
-run_test "copy_manual_cert function exists" "grep -q 'copy_manual_cert()' '$PROJECT_ROOT/tgo.sh'"
-run_test "regenerate_nginx_config function exists" "grep -q 'regenerate_nginx_config()' '$PROJECT_ROOT/tgo.sh'"
+# Test 8: Check if helper functions exist in xai.sh
+run_test "ensure_domain_config function exists" "grep -q 'ensure_domain_config()' '$PROJECT_ROOT/xai.sh'"
+run_test "copy_manual_cert function exists" "grep -q 'copy_manual_cert()' '$PROJECT_ROOT/xai.sh'"
+run_test "regenerate_nginx_config function exists" "grep -q 'regenerate_nginx_config()' '$PROJECT_ROOT/xai.sh'"
 
 # Test 9: Check docker-compose.nginx.yml content
 run_test "docker-compose.nginx.yml has nginx service" "grep -q 'nginx:' '$PROJECT_ROOT/docker-compose.nginx.yml'"

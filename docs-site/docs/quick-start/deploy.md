@@ -6,14 +6,14 @@ sidebar_position: 1
 
 # 一键部署
 
-本页介绍如何使用一键部署脚本快速安装 TGO。
+本页介绍如何使用一键部署脚本快速安装 XAI。
 
 ## 海外网络（GitHub）
 
 在目标服务器上直接执行：
 
 ```bash
-REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap.sh | bash
+REF=latest curl -fsSL https://raw.githubusercontent.com/zzxym/xai/main/bootstrap.sh | bash
 ```
 
 ## 中国大陆网络（Gitee + 阿里云镜像）
@@ -21,7 +21,7 @@ REF=latest curl -fsSL https://raw.githubusercontent.com/tgoai/tgo/main/bootstrap
 如果在中国境内部署，推荐使用国内加速版：
 
 ```bash
-REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bash
+REF=latest curl -fsSL https://gitee.com/zzxym/xai/raw/main/bootstrap_cn.sh | bash
 ```
 
 ## 版本说明
@@ -33,7 +33,7 @@ REF=latest curl -fsSL https://gitee.com/tgoai/tgo/raw/main/bootstrap_cn.sh | bas
 
 ## 端口配置
 
-TGO 默认使用以下端口：
+XAI 默认使用以下端口：
 
 | 端口 | 用途 |
 |------|------|

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap script for one-command TGO deployment (China Network Optimized)
+# Bootstrap script for one-command XAI deployment (China Network Optimized)
 #
 # This is the China-optimized version of bootstrap.sh that uses Gitee mirrors
 # for faster Git repository cloning in mainland China.
@@ -8,7 +8,7 @@
 # - Uses Gitee (https://gitee.com) instead of GitHub for repository cloning
 # - All other functionality remains identical
 #
-# Note: After deployment, use './tgo.sh install --cn' to pull Docker images
+# Note: After deployment, use './xai.sh install --cn' to pull Docker images
 # from Alibaba Cloud Container Registry for faster downloads in China.
 # Usage (remote):  curl -fsSL https://your.host/bootstrap_cn.sh | bash
 # Usage (local):   bash bootstrap_cn.sh
@@ -16,8 +16,8 @@
 set -euo pipefail
 
 # ---------- Configuration (overridable via env) ----------
-REPO="${REPO:-https://gitee.com/tgoai/tgo.git}"
-DIR="${DIR:-tgo}"
+REPO="${REPO:-https://gitee.com/zzxym/xai.git}"
+DIR="${DIR:-xai}"
 REF="${REF:-}"
 
 # ---------- Notifications ----------
@@ -372,7 +372,7 @@ install_docker() {
       sudo usermod -aG docker "$USER" || true
 
       # If the user was not previously in the 'docker' group but is now,
-      # remember this so we can avoid running tgo.sh in the same session,
+      # remember this so we can avoid running xai.sh in the same session,
       # which would still lack Docker permissions.
       if command -v id >/dev/null 2>&1; then
         local groups_after=""
@@ -489,33 +489,33 @@ main() {
   # If Docker was just installed and we have just added this user to the
   # 'docker' group on Linux, the current shell will not yet see that group.
   # In that case, instruct the user to start a new session instead of
-  # continuing into tgo.sh install, which would hit permission errors.
+  # continuing into xai.sh install, which would hit permission errors.
   detect_os
   if [ "$OS_TYPE" = "linux" ] && [ "${DOCKER_GROUP_JUST_ADDED:-0}" -eq 1 ]; then
     echo "[INFO] Docker Engine was installed and your user was just added to the 'docker' group." >&2
     echo "[INFO] To use Docker without sudo, you must start a new shell session so the new group membership is applied." >&2
     echo >&2
     echo "Next steps (choose one):" >&2
-    echo "  1) Log out and log back in, then run (from your tgo-deploy repo directory):" >&2
-    echo "       ./tgo.sh install --cn" >&2
+    echo "  1) Log out and log back in, then run (from your xai-deploy repo directory):" >&2
+    echo "       ./xai.sh install --cn" >&2
     echo "     OR" >&2
     echo "  2) In this terminal, run:" >&2
     echo "       newgrp docker" >&2
-    echo "       ./tgo.sh install --cn" >&2
+    echo "       ./xai.sh install --cn" >&2
     echo >&2
     echo "[INFO] Exiting bootstrap now so you can restart your session with Docker permissions." >&2
     return
   fi
 
-  # If we're already inside a tgo-deploy working dir, run tgo.sh install
-  if [ -f "./tgo.sh" ] && [ -f "./docker-compose.yml" ]; then
-    echo "[INFO] Detected existing tgo-deploy checkout in $(pwd). Running ./tgo.sh install --cn..."
-    ./tgo.sh install --cn
+  # If we're already inside a xai-deploy working dir, run xai.sh install
+  if [ -f "./xai.sh" ] && [ -f "./docker-compose.yml" ]; then
+    echo "[INFO] Detected existing xai-deploy checkout in $(pwd). Running ./xai.sh install --cn..."
+    ./xai.sh install --cn
     return
   fi
 
 
-  # Otherwise, clone the repo to DIR and run tgo.sh install
+  # Otherwise, clone the repo to DIR and run xai.sh install
   if [ -d "$DIR/.git" ]; then
     echo "[OK] Repository already present: $DIR"
   else
@@ -529,11 +529,11 @@ main() {
     git -C "$DIR" checkout -q "$REF"
   fi
 
-  if [ -f "$DIR/tgo.sh" ]; then
-    echo "[RUN] (cd $DIR && ./tgo.sh install --cn)"
-    (cd "$DIR" && ./tgo.sh install --cn)
+  if [ -f "$DIR/xai.sh" ]; then
+    echo "[RUN] (cd $DIR && ./xai.sh install --cn)"
+    (cd "$DIR" && ./xai.sh install --cn)
   else
-    echo "[FATAL] Neither tgo.sh nor deploy.sh found in $DIR" >&2
+    echo "[FATAL] Neither xai.sh nor deploy.sh found in $DIR" >&2
     exit 1
   fi
 

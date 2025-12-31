@@ -10,7 +10,7 @@ sidebar_position: 2
 
 ## 配置域名
 
-TGO 支持为不同服务配置独立域名：
+XAI 支持为不同服务配置独立域名：
 
 | 服务 | 配置项 | 示例 |
 |------|--------|------|
@@ -24,10 +24,10 @@ TGO 支持为不同服务配置独立域名：
 在仓库根目录执行：
 
 ```bash
-./tgo.sh config web_domain www.example.com
-./tgo.sh config widget_domain widget.example.com
-./tgo.sh config api_domain api.example.com
-./tgo.sh config ws_domain ws.example.com
+./xai.sh config web_domain www.example.com
+./xai.sh config widget_domain widget.example.com
+./xai.sh config api_domain api.example.com
+./xai.sh config ws_domain ws.example.com
 ```
 
 ### 应用配置
@@ -35,7 +35,7 @@ TGO 支持为不同服务配置独立域名：
 设置完域名后，执行 `apply` 使配置生效：
 
 ```bash
-./tgo.sh config apply
+./xai.sh config apply
 ```
 
 这会自动生成/更新 Nginx 配置，将不同域名反向代理到对应服务。
@@ -43,12 +43,12 @@ TGO 支持为不同服务配置独立域名：
 ### 查看当前配置
 
 ```bash
-./tgo.sh config show
+./xai.sh config show
 ```
 
 ## 启用 HTTPS
 
-TGO 支持两种 SSL 证书配置方式：
+XAI 支持两种 SSL 证书配置方式：
 
 ### 方案 A：Let's Encrypt 自动证书（推荐）
 
@@ -62,13 +62,13 @@ TGO 支持两种 SSL 证书配置方式：
 
 ```bash
 # 1. 设置证书邮箱（用于到期提醒）
-./tgo.sh config ssl_email your-email@example.com
+./xai.sh config ssl_email your-email@example.com
 
 # 2. 申请证书
-./tgo.sh config setup_letsencrypt
+./xai.sh config setup_letsencrypt
 
 # 3. 应用配置
-./tgo.sh config apply
+./xai.sh config apply
 ```
 
 **证书自动续期**：
@@ -80,7 +80,7 @@ Let's Encrypt 证书有效期为 90 天。可以设置 cron 任务自动续期�
 crontab -e
 
 # 添加以下行（每天凌晨 2 点检查续期）
-0 2 * * * cd /path/to/tgo && ./tgo.sh config setup_letsencrypt >/dev/null 2>&1
+0 2 * * * cd /path/to/xai && ./xai.sh config setup_letsencrypt >/dev/null 2>&1
 ```
 
 ### 方案 B：使用已有证书
@@ -89,13 +89,13 @@ crontab -e
 
 ```bash
 # 为所有域名安装同一证书（通配符证书）
-./tgo.sh config ssl_manual /path/to/cert.pem /path/to/key.pem
+./xai.sh config ssl_manual /path/to/cert.pem /path/to/key.pem
 
 # 或为特定域名安装证书
-./tgo.sh config ssl_manual /path/to/cert.pem /path/to/key.pem www.example.com
+./xai.sh config ssl_manual /path/to/cert.pem /path/to/key.pem www.example.com
 
 # 应用配置
-./tgo.sh config apply
+./xai.sh config apply
 ```
 
 证书文件会被复制到：
@@ -110,8 +110,8 @@ crontab -e
 如果只需要 HTTP 访问：
 
 ```bash
-./tgo.sh config ssl_mode none
-./tgo.sh config apply
+./xai.sh config ssl_mode none
+./xai.sh config apply
 ```
 
 ## SSL 模式说明
@@ -125,7 +125,7 @@ crontab -e
 查看当前 SSL 模式：
 
 ```bash
-./tgo.sh config show
+./xai.sh config show
 ```
 
 ## 完整配置示例
@@ -134,19 +134,19 @@ crontab -e
 
 ```bash
 # 1. 配置域名
-./tgo.sh config web_domain www.example.com
-./tgo.sh config widget_domain widget.example.com
-./tgo.sh config api_domain api.example.com
+./xai.sh config web_domain www.example.com
+./xai.sh config widget_domain widget.example.com
+./xai.sh config api_domain api.example.com
 
 # 2. 配置 Let's Encrypt
-./tgo.sh config ssl_email admin@example.com
-./tgo.sh config setup_letsencrypt
+./xai.sh config ssl_email admin@example.com
+./xai.sh config setup_letsencrypt
 
 # 3. 应用所有配置
-./tgo.sh config apply
+./xai.sh config apply
 
 # 4. 查看配置结果
-./tgo.sh config show
+./xai.sh config show
 ```
 
 配置完成后，即可通过 HTTPS 访问：
@@ -173,8 +173,8 @@ crontab -e
 Let's Encrypt 会在到期前发送邮件提醒。手动续期：
 
 ```bash
-./tgo.sh config setup_letsencrypt
-./tgo.sh config apply
+./xai.sh config setup_letsencrypt
+./xai.sh config apply
 ```
 
 ### 混合内容警告

@@ -6,13 +6,13 @@ sidebar_position: 2
 
 # 快速入门
 
-本指南将帮助你在 5 分钟内创建并运行第一个 TGO 插件。
+本指南将帮助你在 5 分钟内创建并运行第一个 XAI 插件。
 
 ## 前置条件
 
 - 已安装 Python 3.8+ 或 Node.js 16+
 - 了解 JSON 基本语法
-- TGO 系统已部署运行
+- XAI 系统已部署运行
 
 ## 创建第一个插件
 
@@ -32,8 +32,8 @@ cd my-first-plugin
 ```python
 #!/usr/bin/env python3
 """
-TGO 插件示例 - 访客订单信息
-插件作为客户端，连接到 TGO 宿主程序的 Unix Socket
+XAI 插件示例 - 访客订单信息
+插件作为客户端，连接到 XAI 宿主程序的 Unix Socket
 """
 import sys
 import json
@@ -45,12 +45,12 @@ import signal
 PLUGIN_NAME = "visitor-orders"
 PLUGIN_VERSION = "1.0.0"
 
-# TGO 宿主程序的 Socket 路径
-TGO_SOCKET_PATH = "/var/run/tgo/tgo.sock"
+# XAI 宿主程序的 Socket 路径
+XAI_SOCKET_PATH = "/var/run/xai/xai.sock"
 
 
-class TGOClient:
-    """TGO 插件客户端"""
+class XAIClient:
+    """XAI 插件客户端"""
     
     def __init__(self, socket_path: str):
         self.socket_path = socket_path
@@ -58,10 +58,10 @@ class TGOClient:
         self.running = True
     
     def connect(self):
-        """连接到 TGO 宿主程序"""
+        """连接到 XAI 宿主程序"""
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.sock.connect(self.socket_path)
-        print(f"[INFO] 已连接到 TGO: {self.socket_path}", file=sys.stderr)
+        print(f"[INFO] 已连接到 XAI: {self.socket_path}", file=sys.stderr)
     
     def disconnect(self):
         """断开连接"""
@@ -222,7 +222,7 @@ def handle_request(request: dict) -> dict:
 
 def main():
     """插件主函数"""
-    client = TGOClient(TGO_SOCKET_PATH)
+    client = XAIClient(XAI_SOCKET_PATH)
     
     # 信号处理
     def cleanup(signum, frame):
@@ -233,7 +233,7 @@ def main():
     signal.signal(signal.SIGINT, cleanup)
     
     try:
-        # 连接到 TGO 宿主程序
+        # 连接到 XAI 宿主程序
         client.connect()
         
         # 注册插件
@@ -264,8 +264,8 @@ def main():
             client.send_message(response)
     
     except ConnectionRefusedError:
-        print(f"[ERROR] 无法连接到 TGO: {TGO_SOCKET_PATH}", file=sys.stderr)
-        print("[ERROR] 请确保 TGO 服务已启动", file=sys.stderr)
+        print(f"[ERROR] 无法连接到 XAI: {XAI_SOCKET_PATH}", file=sys.stderr)
+        print("[ERROR] 请确保 XAI 服务已启动", file=sys.stderr)
         sys.exit(1)
     except Exception as e:
         print(f"[ERROR] 发生错误: {e}", file=sys.stderr)
@@ -280,21 +280,21 @@ if __name__ == "__main__":
 
 ### 步骤 3：测试插件
 
-由于插件是客户端，需要先启动一个模拟的 TGO 宿主服务器进行测试。
+由于插件是客户端，需要先启动一个模拟的 XAI 宿主服务器进行测试。
 
 #### 创建测试服务器
 
-创建 `test_server.py` 模拟 TGO 宿主程序：
+创建 `test_server.py` 模拟 XAI 宿主程序：
 
 ```python
 #!/usr/bin/env python3
-"""测试服务器 - 模拟 TGO 宿主程序"""
+"""测试服务器 - 模拟 XAI 宿主程序"""
 import os
 import socket
 import struct
 import json
 
-SOCKET_PATH = "/var/run/tgo/tgo.sock"
+SOCKET_PATH = "/var/run/xai/xai.sock"
 
 def recv_message(conn):
     """接收消息"""
@@ -318,11 +318,11 @@ if os.path.exists(SOCKET_PATH):
 server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 server.bind(SOCKET_PATH)
 server.listen(1)
-print(f"[TGO 模拟服务器] 监听: {SOCKET_PATH}")
-print("[TGO 模拟服务器] 等待插件连接...")
+print(f"[XAI 模拟服务器] 监听: {SOCKET_PATH}")
+print("[XAI 模拟服务器] 等待插件连接...")
 
 conn, _ = server.accept()
-print("[TGO 模拟服务器] 插件已连接!")
+print("[XAI 模拟服务器] 插件已连接!")
 
 # 接收插件的 register 请求
 request = recv_message(conn)
@@ -335,7 +335,7 @@ send_message(conn, {
     "id": request["id"],
     "result": {"success": True, "plugin_id": "plugin_001", "host_version": "1.0.0"}
 })
-print("[TGO 模拟服务器] 已发送注册成功响应")
+print("[XAI 模拟服务器] 已发送注册成功响应")
 
 # 发送渲染请求
 print("\n=== 发送 visitor_panel/render 请求 ===")
@@ -368,7 +368,7 @@ print("收到响应:", response)
 conn.close()
 server.close()
 os.unlink(SOCKET_PATH)
-print("\n[TGO 模拟服务器] 测试完成!")
+print("\n[XAI 模拟服务器] 测试完成!")
 ```
 
 #### 运行测试
@@ -377,8 +377,8 @@ print("\n[TGO 模拟服务器] 测试完成!")
 
 ```bash
 # 创建目录（需要权限）
-sudo mkdir -p /var/run/tgo
-sudo chown $USER /var/run/tgo
+sudo mkdir -p /var/run/xai
+sudo chown $USER /var/run/xai
 
 # 启动测试服务器
 python3 test_server.py
@@ -421,22 +421,22 @@ python3 main.py
 }
 ```
 
-部署插件到 TGO：
+部署插件到 XAI：
 
 ```bash
-# 复制插件到 TGO 插件目录
-cp -r my-first-plugin /path/to/tgo/plugins/
+# 复制插件到 XAI 插件目录
+cp -r my-first-plugin /path/to/xai/plugins/
 
-# TGO 会自动启动插件进程
-# 插件启动后会自动连接到 TGO 并注册能力
-./tgo.sh restart
+# XAI 会自动启动插件进程
+# 插件启动后会自动连接到 XAI 并注册能力
+./xai.sh restart
 ```
 
 :::tip 插件生命周期
-1. TGO 启动时，会自动启动配置的插件进程
-2. 插件进程启动后，自动连接到 TGO 的 Socket（`/var/run/tgo/tgo.sock`）
+1. XAI 启动时，会自动启动配置的插件进程
+2. 插件进程启动后，自动连接到 XAI 的 Socket（`/var/run/xai/xai.sock`）
 3. 插件发送 `register` 请求注册能力
-4. TGO 收到注册后，插件即可接收业务请求
+4. XAI 收到注册后，插件即可接收业务请求
 :::
 
 ## Node.js 版本
@@ -448,8 +448,8 @@ cp -r my-first-plugin /path/to/tgo/plugins/
 ```javascript
 #!/usr/bin/env node
 /**
- * TGO 插件示例 - 访客订单信息 (Node.js 版本)
- * 插件作为客户端，连接到 TGO 宿主程序的 Unix Socket
+ * XAI 插件示例 - 访客订单信息 (Node.js 版本)
+ * 插件作为客户端，连接到 XAI 宿主程序的 Unix Socket
  */
 const net = require('net');
 
@@ -457,8 +457,8 @@ const net = require('net');
 const PLUGIN_NAME = 'visitor-orders';
 const PLUGIN_VERSION = '1.0.0';
 
-// TGO 宿主程序的 Socket 路径
-const TGO_SOCKET_PATH = '/var/run/tgo/tgo.sock';
+// XAI 宿主程序的 Socket 路径
+const XAI_SOCKET_PATH = '/var/run/xai/xai.sock';
 
 /**
  * 从 Buffer 读取消息
@@ -571,9 +571,9 @@ function handleRequest(request) {
   }
 }
 
-// 连接到 TGO 宿主程序
-const client = net.createConnection(TGO_SOCKET_PATH, () => {
-  console.error(`[INFO] 已连接到 TGO: ${TGO_SOCKET_PATH}`);
+// 连接到 XAI 宿主程序
+const client = net.createConnection(XAI_SOCKET_PATH, () => {
+  console.error(`[INFO] 已连接到 XAI: ${XAI_SOCKET_PATH}`);
   
   // 发送 register 请求
   client.write(serializeMessage({
@@ -633,7 +633,7 @@ client.on('data', (data) => {
 
 client.on('error', (err) => {
   console.error(`[ERROR] 连接错误: ${err.message}`);
-  console.error('[ERROR] 请确保 TGO 服务已启动');
+  console.error('[ERROR] 请确保 XAI 服务已启动');
   process.exit(1);
 });
 
@@ -671,18 +671,18 @@ function log(message) {
 ### 2. 查看 Socket 状态
 
 ```bash
-# 检查 TGO Socket 文件是否存在
-ls -la /var/run/tgo/tgo.sock
+# 检查 XAI Socket 文件是否存在
+ls -la /var/run/xai/xai.sock
 
 # 使用 lsof 查看 Socket 连接
-lsof -U | grep tgo.sock
+lsof -U | grep xai.sock
 ```
 
 ### 3. 使用 netcat 测试
 
 ```bash
 # 检查 Socket 是否可连接
-nc -U /var/run/tgo/tgo.sock
+nc -U /var/run/xai/xai.sock
 ```
 
 ## 项目结构建议

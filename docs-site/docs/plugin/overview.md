@@ -6,11 +6,11 @@ sidebar_position: 1
 
 # 插件开发概述
 
-TGO 插件系统允许开发者通过标准化的接口扩展客服系统的功能。插件可以为访客面板添加自定义信息展示、扩展聊天工具栏、集成第三方应用等。
+XAI 插件系统允许开发者通过标准化的接口扩展客服系统的功能。插件可以为访客面板添加自定义信息展示、扩展聊天工具栏、集成第三方应用等。
 
-## 什么是 TGO 插件
+## 什么是 XAI 插件
 
-TGO 插件是一个独立运行的进程，通过 **Unix Socket** 与 TGO 宿主程序进行通讯。这种设计带来以下优势：
+XAI 插件是一个独立运行的进程，通过 **Unix Socket** 与 XAI 宿主程序进行通讯。这种设计带来以下优势：
 
 - **语言无关**：使用任何支持 Unix Socket 的编程语言开发插件
 - **进程隔离**：插件崩溃不会影响主程序稳定性
@@ -20,18 +20,18 @@ TGO 插件是一个独立运行的进程，通过 **Unix Socket** 与 TGO 宿主
 
 ## 插件架构
 
-TGO 采用类似 Docker 的 **C/S 架构**：宿主程序作为服务端，插件作为客户端主动连接。
+XAI 采用类似 Docker 的 **C/S 架构**：宿主程序作为服务端，插件作为客户端主动连接。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                      TGO 客服系统（服务端）                   │
+│                      XAI 客服系统（服务端）                   │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
 │  │  访客面板   │  │  聊天工具栏  │  │   iframe 应用栏     │  │
 │  └──────┬──────┘  └──────┬──────┘  └──────────┬──────────┘  │
 │         │                │                    │              │
 │  ┌──────┴────────────────┴────────────────────┴──────────┐  │
 │  │              插件管理器（Socket 服务端）               │  │
-│  │              监听: /var/run/tgo/tgo.sock               │  │
+│  │              监听: /var/run/xai/xai.sock               │  │
 │  └────────────────────────┬──────────────────────────────┘  │
 └───────────────────────────┼─────────────────────────────────┘
                             │
@@ -47,17 +47,17 @@ TGO 采用类似 Docker 的 **C/S 架构**：宿主程序作为服务端，插�
 
 ### Socket 路径
 
-TGO 宿主程序监听的 Unix Socket 路径：
+XAI 宿主程序监听的 Unix Socket 路径：
 
 ```
-/var/run/tgo/tgo.sock
+/var/run/xai/xai.sock
 ```
 
 插件启动后主动连接此 Socket，并发送 `register` 请求注册自己的能力。
 
 ## 核心概念
 
-TGO 插件系统的交互基于两种 JSON 数据结构：
+XAI 插件系统的交互基于两种 JSON 数据结构：
 
 | 类型 | 说明 | 用途 |
 |------|------|------|
@@ -71,7 +71,7 @@ TGO 插件系统的交互基于两种 JSON 数据结构：
 ```mermaid
 sequenceDiagram
     participant User as 用户
-    participant Host as TGO 宿主程序
+    participant Host as XAI 宿主程序
     participant Plugin as 插件进程
     
     Note over Host,Plugin: 阶段1：UI 渲染
@@ -100,10 +100,10 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Host as TGO 宿主程序（服务端）
+    participant Host as XAI 宿主程序（服务端）
     participant Plugin as 插件进程（客户端）
     
-    Note over Host: 启动并监听 /var/run/tgo/tgo.sock
+    Note over Host: 启动并监听 /var/run/xai/xai.sock
     Plugin->>Host: 连接 Socket
     Plugin->>Host: 发送 register 请求
     Host-->>Plugin: 返回注册成功
@@ -127,7 +127,7 @@ sequenceDiagram
 
 ## 可插点（Extension Points）
 
-TGO 提供以下四个可插点，插件可以选择实现其中一个或多个：
+XAI 提供以下四个可插点，插件可以选择实现其中一个或多个：
 
 | 可插点 | 标识符 | 说明 |
 |--------|--------|------|
@@ -148,7 +148,7 @@ TGO 提供以下四个可插点，插件可以选择实现其中一个或多个�
   "params": {
     "name": "my-plugin",
     "version": "1.0.0",
-    "description": "我的第一个 TGO 插件",
+    "description": "我的第一个 XAI 插件",
     "author": "Your Name",
     "capabilities": [
       {

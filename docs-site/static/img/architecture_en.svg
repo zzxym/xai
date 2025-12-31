@@ -63,12 +63,12 @@
   <!-- ROW 3: SERVICES (Aligned with Centers) -->
   <g filter="url(#box-shadow)">
     <rect x="100" y="340" width="200" height="80" rx="10" fill="url(#grad-green)" stroke="#22c55e" stroke-width="1.5" />
-    <text x="200" y="375" class="text-main">tgo-platform</text>
+    <text x="200" y="375" class="text-main">xai-platform</text>
     <text x="200" y="395" class="text-sub">Channel Gateway Service</text>
   </g>
   <g filter="url(#box-shadow)">
     <rect x="350" y="340" width="200" height="80" rx="10" fill="url(#grad-green)" stroke="#22c55e" stroke-width="2" />
-    <text x="450" y="375" class="text-main">tgo-api</text>
+    <text x="450" y="375" class="text-main">xai-api</text>
     <text x="450" y="395" class="text-sub">Core Business Logic API</text>
   </g>
   <g filter="url(#box-shadow)">
@@ -81,7 +81,7 @@
   <g filter="url(#box-shadow)">
     <rect x="350" y="500" width="200" height="70" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
     <text x="450" y="530" class="text-main">AI Orchestrator</text>
-    <text x="450" y="550" class="text-sub">tgo-ai / tgo-rag / LLMs</text>
+    <text x="450" y="550" class="text-sub">xai-ai / xai-rag / LLMs</text>
   </g>
   <rect x="350" y="650" width="200" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" />
   <text x="450" y="675" class="text-main">Infrastructure</text>

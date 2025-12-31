@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Source Deployment
 
-This page explains how to build and deploy TGO from source code, suitable for customization or development debugging.
+This page explains how to build and deploy XAI from source code, suitable for customization or development debugging.
 
 ## Difference from Image Deployment
 
@@ -20,20 +20,20 @@ This page explains how to build and deploy TGO from source code, suitable for cu
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/tgoai/tgo.git
-cd tgo
+git clone https://github.com/zzxym/xai.git
+cd xai
 ```
 
 For users in China:
 
 ```bash
-git clone https://gitee.com/tgoai/tgo.git
-cd tgo
+git clone https://gitee.com/zzxym/xai.git
+cd xai
 ```
 
 ### 2. Initialize Submodules
 
-TGO service source code is managed as Git submodules in the `repos/` directory:
+XAI service source code is managed as Git submodules in the `repos/` directory:
 
 ```bash
 git submodule update --init --recursive
@@ -44,26 +44,26 @@ git submodule update --init --recursive
 Use the `--source` parameter for source deployment:
 
 ```bash
-./tgo.sh install --source
+./xai.sh install --source
 ```
 
 For users in China, add `--cn` for mirrors:
 
 ```bash
-./tgo.sh install --source --cn
+./xai.sh install --source --cn
 ```
 
 ## Source Directory Structure
 
 ```
-tgo/
+xai/
 └── repos/
-    ├── tgo-api/        # Backend API service
-    ├── tgo-ai/         # AI inference service
-    ├── tgo-rag/        # RAG service
-    ├── tgo-platform/   # Platform management service
-    ├── tgo-web/        # Web console
-    └── tgo-widget/     # Widget component
+    ├── xai-api/        # Backend API service
+    ├── xai-ai/         # AI inference service
+    ├── xai-rag/        # RAG service
+    ├── xai-platform/   # Platform management service
+    ├── xai-web/        # Web console
+    └── xai-widget/     # Widget component
 ```
 
 ## Build Specific Services
@@ -72,22 +72,22 @@ If you only modified one service, rebuild it individually:
 
 ```bash
 # Build specific service
-./tgo.sh build api      # Build tgo-api
-./tgo.sh build ai       # Build tgo-ai
-./tgo.sh build rag      # Build tgo-rag
-./tgo.sh build platform # Build tgo-platform
-./tgo.sh build web      # Build tgo-web
-./tgo.sh build widget   # Build tgo-widget
+./xai.sh build api      # Build xai-api
+./xai.sh build ai       # Build xai-ai
+./xai.sh build rag      # Build xai-rag
+./xai.sh build platform # Build xai-platform
+./xai.sh build web      # Build xai-web
+./xai.sh build widget   # Build xai-widget
 
 # Build all services
-./tgo.sh build all
+./xai.sh build all
 ```
 
 Restart services after building:
 
 ```bash
-./tgo.sh down
-./tgo.sh up --source
+./xai.sh down
+./xai.sh up --source
 ```
 
 ## Development Workflow
@@ -96,7 +96,7 @@ Restart services after building:
 
 1. Enter the service directory:
    ```bash
-   cd repos/tgo-api
+   cd repos/xai-api
    ```
 
 2. Make your changes
@@ -104,9 +104,9 @@ Restart services after building:
 3. Rebuild and restart:
    ```bash
    cd ../..
-   ./tgo.sh build api
-   ./tgo.sh down
-   ./tgo.sh up --source
+   ./xai.sh build api
+   ./xai.sh down
+   ./xai.sh up --source
    ```
 
 ### View Logs
@@ -116,13 +116,13 @@ Restart services after building:
 docker compose logs -f
 
 # View specific service logs
-docker compose logs -f tgo-api
+docker compose logs -f xai-api
 ```
 
 ### Enter Container for Debugging
 
 ```bash
-docker compose exec tgo-api bash
+docker compose exec xai-api bash
 ```
 
 ## Notes
